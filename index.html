@@ -707,7 +707,9 @@
 
     function shareWhatsApp() {
       if (!generatedUrl || !currentGiftData) return;
-      const msg = window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank"); `नमस्ते *${currentGiftData.t}*, *${currentGiftData.f}* ने आपके लिए *${currentGiftData.o}* का एक विशेष डिजिटल उपहार भेजा है। खोलने के लिए लिंक पर क्लिक करें:\n\n${generatedUrl}` 
+      const msg =`${generatedUrl}\n\nNamaste *${currentGiftData.t}*, *${currentGiftData.f}* ne aapke liye *${currentGiftData.o}* ka ek vishesh digital upahar bheja hai. Kholne ke liye upar diye link par click karein.`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+
     }
 
     function previewFromForm() {
