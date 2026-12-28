@@ -8,13 +8,13 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Sans Devanagari', sans-serif;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.22), transparent 42%),
-        radial-gradient(circle at top, #1e1b4b, #0f172a 60%, #020617);
-      color: #f8fafc;
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.34), transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.28), transparent 46%),
+        radial-gradient(circle at top, #172554, #0f172a 62%, #020617);
+      color: #f0f9ff;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -29,29 +29,41 @@
       pointer-events: none;
       z-index: 99;
     }
+    .sf-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
     .container {
       width: 100%;
       max-width: 460px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), rgba(30, 64, 175, 0.12) 55%, rgba(15, 23, 42, 0.72));
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(147, 197, 253, 0.32);
       border-radius: 26px;
       padding: 26px 22px;
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 26px 56px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(224, 242, 254, 0.28);
       position: relative;
       z-index: 10;
     }
     .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #bae6fd;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
@@ -64,38 +76,44 @@
     }
     .subtitle {
       font-size: 13px;
-      color: #94a3b8;
+      color: #bae6fd;
+      opacity: 0.85;
       margin-bottom: 20px;
       line-height: 1.45;
     }
-    .form-group { margin-bottom: 14px; position: relative; }
+    .form-group { margin-bottom: 14px; }
     label {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #dbeafe;
       margin-bottom: 6px;
       letter-spacing: 0.2px;
     }
-    input, select, textarea {
+    input, textarea {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.72);
+      border-radius: 14px;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.34), rgba(15, 23, 42, 0.68));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: #f8fafc;
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Sans Devanagari', sans-serif;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.16);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(251, 191, 36, 0.75);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    input:focus, textarea:focus {
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(224, 242, 254, 0.25);
     }
     textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
 
-    /* Glassy Occasion Menu */
+    /* Inline Blue-Tinted Glass Occasion Cards (No Popup Menu) */
     .sr-select {
       position: absolute;
       opacity: 0;
@@ -103,122 +121,48 @@
       width: 1px;
       height: 1px;
     }
-    .occasion-picker {
-      position: relative;
+    .occasion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
-    .occasion-trigger {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(15, 23, 42, 0.72));
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      color: #f8fafc;
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .occasion-card {
+      padding: 10px 8px;
+      border-radius: 15px;
+      border: 1px solid rgba(147, 197, 253, 0.26);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.14), rgba(30, 64, 175, 0.16));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #dbeafe;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
-      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
-    }
-    .occasion-trigger:hover {
-      border-color: rgba(253, 230, 138, 0.55);
-    }
-    .occasion-trigger[aria-expanded="true"] {
-      border-color: rgba(251, 191, 36, 0.85);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2), 0 12px 26px rgba(0, 0, 0, 0.35);
-    }
-    .occasion-trigger-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .occasion-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24, #ec4899);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
-      flex-shrink: 0;
-    }
-    .occasion-label-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .occasion-chevron {
-      font-size: 12px;
-      color: #fde68a;
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-    .occasion-trigger[aria-expanded="true"] .occasion-chevron {
-      transform: rotate(180deg);
-    }
-    .occasion-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      padding: 6px;
-      border-radius: 18px;
-      background: linear-gradient(160deg, rgba(30, 27, 75, 0.88), rgba(15, 23, 42, 0.92));
-      backdrop-filter: blur(28px) saturate(170%);
-      -webkit-backdrop-filter: blur(28px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      z-index: 60;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      transform-origin: top center;
-      animation: menuPop 0.16s ease-out;
-    }
-    @keyframes menuPop {
-      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .occasion-option {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 13px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #e2e8f0;
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-      font-size: 13.5px;
-      text-align: left;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.18);
+      transition: transform 0.14s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .occasion-option:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: #fff;
+    .occasion-card:active { transform: scale(0.97); }
+    .occasion-card.active {
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.36), rgba(37, 99, 235, 0.34));
+      border-color: rgba(186, 230, 253, 0.85);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
-    .occasion-option.active {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.18));
-      border-color: rgba(253, 230, 138, 0.45);
-      color: #fef3c7;
+    .occasion-card-title {
+      font-size: 11.5px;
       font-weight: 600;
+      line-height: 1.25;
     }
-    .occasion-meta {
-      font-size: 11px;
-      color: #94a3b8;
-      white-space: nowrap;
+    .occasion-card-sub {
+      font-size: 10px;
+      color: #93c5fd;
     }
-    .occasion-option.active .occasion-meta {
-      color: #fde68a;
+    .occasion-card.active .occasion-card-sub {
+      color: #e0f2fe;
     }
 
     .action-row {
@@ -231,7 +175,7 @@
       width: 100%;
       padding: 11px 14px;
       border: none;
-      border-radius: 13px;
+      border-radius: 14px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -240,27 +184,32 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
-      font-family: 'Inter', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
-      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.9), rgba(37, 99, 235, 0.92));
+      border: 1px solid rgba(186, 230, 253, 0.55);
       color: #fff;
       margin-top: 8px;
-      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+      border: 1px solid rgba(147, 197, 253, 0.32);
     }
     .btn-outline {
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(29, 78, 216, 0.24);
       color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(125, 211, 252, 0.42);
     }
-    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.9), rgba(21, 128, 61, 0.95));
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      color: #fff;
+    }
     .hidden { display: none !important; }
 
     .toast {
@@ -268,16 +217,17 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(14px);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #e0f2fe;
+      border: 1px solid rgba(125, 211, 252, 0.4);
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 500;
       z-index: 200;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -291,19 +241,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 13px;
       padding: 8px 12px;
       margin-bottom: 12px;
       font-size: 12px;
       color: #e0f2fe;
     }
     .preview-banner button {
-      background: #0284c7;
+      background: rgba(37, 99, 235, 0.85);
       color: #fff;
-      border: none;
-      border-radius: 8px;
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      border-radius: 9px;
       padding: 5px 10px;
       font-size: 11px;
       font-weight: 600;
@@ -313,119 +263,131 @@
     .share-box {
       margin-top: 16px;
       padding: 14px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(253, 230, 138, 0.3);
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.38);
       border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.22);
     }
-    .share-box p { font-size: 12px; color: #fde68a; margin-bottom: 8px; font-weight: 600; }
+    .share-box p { font-size: 12px; color: #bae6fd; margin-bottom: 8px; font-weight: 600; }
     .link-preview {
       font-size: 11.5px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid rgba(147, 197, 253, 0.2);
       padding: 9px 10px;
       border-radius: 10px;
       word-break: break-all;
       max-height: 68px;
       overflow-y: auto;
-      color: #cbd5e1;
+      color: #dbeafe;
       margin-bottom: 10px;
     }
-    .note {
+    .note, .gift-ai-note {
       font-size: 11px;
-      color: #94a3b8;
+      color: #93c5fd;
       margin-top: 12px;
       text-align: center;
       line-height: 1.5;
     }
-    .gift-ai-note {
-      font-size: 11px;
-      color: #94a3b8;
-      margin-top: 12px;
-      text-align: center;
-    }
-    .broken-box {
-      text-align: center;
-      padding: 16px 6px;
-    }
-    .broken-box p {
-      font-size: 13.5px;
-      color: #e2e8f0;
-      line-height: 1.6;
-      margin: 10px 0 16px;
-    }
+    .broken-box { text-align: center; padding: 16px 6px; }
+    .broken-box p { font-size: 13.5px; color: #e0f2fe; line-height: 1.6; margin: 10px 0 16px; }
 
     .music-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 9px 12px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.72));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 15px;
+      padding: 10px 12px;
       margin: 12px 0;
       gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.24);
     }
     .music-info { text-align: left; }
-    .music-title { font-size: 12px; font-weight: 600; color: #fde68a; }
-    .music-time { font-size: 11px; color: #94a3b8; }
+    .music-title { font-size: 12px; font-weight: 600; color: #e0f2fe; }
+    .music-time { font-size: 11px; color: #93c5fd; }
     .music-btn {
-      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
       color: #fff;
-      border: none;
+      border: 1px solid rgba(186, 230, 253, 0.5);
       border-radius: 999px;
       padding: 6px 13px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .gift-stage { text-align: center; }
     .gift-box-wrap {
       margin: 20px auto 14px;
-      width: 160px;
-      height: 160px;
+      width: 152px;
+      height: 152px;
+      border-radius: 34px;
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.24), rgba(37, 99, 235, 0.18));
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      box-shadow: 0 18px 36px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       cursor: pointer;
       user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       animation: floatBox 2.5s ease-in-out infinite;
     }
     @keyframes floatBox {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-9px); }
     }
-    .gift-emoji {
-      font-size: 112px;
-      line-height: 160px;
-      filter: drop-shadow(0 16px 24px rgba(245, 158, 11, 0.35));
+    .gift-sf {
+      width: 68px;
+      height: 68px;
+      color: #e0f2fe;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.55));
     }
 
     .game-arena {
       position: relative;
       height: 210px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(147, 197, 253, 0.3);
       border-radius: 18px;
       margin: 14px 0;
       overflow: hidden;
     }
     .star-btn {
       position: absolute;
-      font-size: 36px;
-      background: none;
-      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(186, 230, 253, 0.65);
+      color: #f0f9ff;
       cursor: pointer;
-      filter: drop-shadow(0 0 10px #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
       animation: pulseStar 1.1s infinite alternate;
     }
     @keyframes pulseStar {
       from { transform: scale(0.95); }
-      to { transform: scale(1.18); }
+      to { transform: scale(1.14); }
     }
     .score-pill {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.15);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -434,42 +396,20 @@
 
     .final-card {
       font-family: 'Noto Sans Devanagari', sans-serif;
-      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
-      border: 1px solid rgba(253, 230, 138, 0.4);
-      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.14) 55%, rgba(15, 23, 42, 0.65));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(186, 230, 253, 0.5);
+      border-radius: 22px;
       padding: 24px 18px;
       margin: 14px 0;
-      box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 0 28px rgba(56, 189, 248, 0.16);
     }
-    .card-occasion {
-      font-size: 13px;
-      font-weight: 700;
-      color: #fde68a;
-      margin-bottom: 8px;
-    }
-    .card-to {
-      font-size: 23px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 12px;
-      word-break: break-word;
-    }
-    .card-wish {
-      font-size: 15.5px;
-      line-height: 1.7;
-      color: #f1f5f9;
-      white-space: pre-wrap;
-      margin-bottom: 18px;
-      word-break: break-word;
-    }
-    .card-from {
-      font-size: 13px;
-      color: #cbd5e1;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 10px;
-      word-break: break-word;
-    }
-    .card-from strong { color: #f9a8d4; }
+    .card-occasion { font-size: 13px; font-weight: 700; color: #bae6fd; margin-bottom: 8px; }
+    .card-to { font-size: 23px; font-weight: 700; color: #fff; margin-bottom: 12px; word-break: break-word; }
+    .card-wish { font-size: 15.5px; line-height: 1.7; color: #f0f9ff; white-space: pre-wrap; margin-bottom: 18px; word-break: break-word; }
+    .card-from { font-size: 13px; color: #bae6fd; border-top: 1px solid rgba(186, 230, 253, 0.25); padding-top: 10px; word-break: break-word; }
+    .card-from strong { color: #ffffff; }
   </style>
 </head>
 <body>
@@ -479,38 +419,50 @@
   <div class="container">
     <!-- CREATE VIEW -->
     <div id="createView">
-      <div class="badge">Link-Based • Zero Database</div>
+      <div class="badge">
+        <svg class="sf-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Link-Based • Zero Database
+      </div>
       <h1>Digital Gift Studio</h1>
       <p class="subtitle">Create an interactive greeting gift with 10-minute occasion music. All data stays inside the URL.</p>
 
       <div class="form-group">
-        <label for="fromName">From (Sender • max 35 chars)</label>
+        <label for="fromName">
+          <svg class="sf-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          From (Sender • max 35 chars)
+        </label>
         <input id="fromName" type="text" placeholder="Your name" maxlength="35" />
       </div>
 
       <div class="form-group">
-        <label for="toName">To (Recipient • max 35 chars)</label>
+        <label for="toName">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          To (Recipient • max 35 chars)
+        </label>
         <input id="toName" type="text" placeholder="Recipient's name" maxlength="35" />
       </div>
 
       <div class="form-group">
-        <label for="occasionBtn">Occasion & Music</label>
-        <div class="occasion-picker" id="occasionPicker">
-          <button
-            type="button"
-            class="occasion-trigger"
-            id="occasionBtn"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            onclick="toggleOccasionMenu(event)"
-          >
-            <span class="occasion-trigger-left">
-              <span class="occasion-dot"></span>
-              <span class="occasion-label-text" id="occasionTriggerText">Happy New Year (10 Min)</span>
-            </span>
-            <span class="occasion-chevron">▾</span>
+        <label>
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Occasion & Music
+        </label>
+        <div class="occasion-grid" id="occasionGrid">
+          <button type="button" class="occasion-card active" data-occ="newyear" onclick="selectOccasionCard('newyear')">
+            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            <span class="occasion-card-title" id="occTitleNewyear">New Year</span>
+            <span class="occasion-card-sub">10 Min</span>
           </button>
-          <div class="occasion-menu hidden" id="occasionMenu" role="listbox"></div>
+          <button type="button" class="occasion-card" data-occ="christmas" onclick="selectOccasionCard('christmas')">
+            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7l5-7z"/><path d="M12 20v2"/></svg>
+            <span class="occasion-card-title" id="occTitleChristmas">Christmas</span>
+            <span class="occasion-card-sub">10 Min</span>
+          </button>
+          <button type="button" class="occasion-card" data-occ="endyear" onclick="selectOccasionCard('endyear')">
+            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="occasion-card-title" id="occTitleEndyear">Year End</span>
+            <span class="occasion-card-sub">10 Min</span>
+          </button>
         </div>
         <select id="occasion" class="sr-select" onchange="onOccasionChange()">
           <option value="newyear">Happy New Year (10 Min)</option>
@@ -520,23 +472,41 @@
       </div>
 
       <div class="form-group">
-        <label for="wishText">Greeting Message (Hindi • max 450 chars)</label>
+        <label for="wishText">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Greeting Message (Hindi • max 450 chars)
+        </label>
         <textarea id="wishText" placeholder="अपनी शुभकामनाएँ यहाँ लिखें..." maxlength="450"></textarea>
       </div>
 
       <div class="action-row">
-        <button class="btn btn-secondary" id="undoBtn" onclick="undoForm()" disabled>Undo</button>
-        <button class="btn btn-outline" onclick="previewFromForm()">Preview</button>
+        <button class="btn btn-secondary" id="undoBtn" onclick="undoForm()" disabled>
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+          Undo
+        </button>
+        <button class="btn btn-outline" onclick="previewFromForm()">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview
+        </button>
       </div>
 
-      <button class="btn btn-primary" onclick="generateGift()">Generate Link</button>
+      <button class="btn btn-primary" onclick="generateGift()">
+        <svg class="sf-icon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 12h18"/><path d="M12 8c-2-3-5-3-5-1s3 2 5 2zm0 0c2-3 5-3 5-1s-3 2-5 2z"/></svg>
+        Generate Link
+      </button>
 
       <div id="shareBox" class="share-box hidden">
         <p>Shareable Link Ready</p>
         <div id="linkPreview" class="link-preview"></div>
         <div class="action-row" style="margin-top:0;">
-          <button class="btn btn-secondary" onclick="copyLink()">Copy</button>
-          <button class="btn btn-whatsapp" onclick="shareWhatsApp()">Share</button>
+          <button class="btn btn-secondary" onclick="copyLink()">
+            <svg class="sf-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+          <button class="btn btn-whatsapp" onclick="shareWhatsApp()">
+            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            Share
+          </button>
         </div>
       </div>
 
@@ -567,7 +537,10 @@
           <div class="music-title" id="musicTitle">Occasion Audio</div>
           <div class="music-time" id="musicTime">00:00 / 10:00</div>
         </div>
-        <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">Play</button>
+        <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">
+          <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Play
+        </button>
       </div>
 
       <!-- Step 1: Gift Box -->
@@ -576,7 +549,12 @@
         <h1 id="boxHeadline" style="font-family: 'Noto Sans Devanagari', sans-serif; word-break: break-word;">आपके लिए एक उपहार!</h1>
         <p class="subtitle" id="boxSubtext" style="word-break: break-word;">Tap the gift box to unwrap.</p>
         <div class="gift-box-wrap" onclick="startStarGame()">
-          <div class="gift-emoji">🎁</div>
+          <svg class="gift-sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="13" rx="2"/>
+            <path d="M12 8v13"/>
+            <path d="M3 12h18"/>
+            <path d="M12 8c-2.5-3.5-6-3-6-1s3.5 2 6 2zm0 0c2.5-3.5 6-3 6-1s-3.5 2-6 2z"/>
+          </svg>
         </div>
         <button class="btn btn-primary" onclick="startStarGame()">Unwrap Gift</button>
       </div>
@@ -598,7 +576,10 @@
           <div class="card-wish" id="cardWish"></div>
           <div class="card-from">सप्रेम शुभकामनाएँ,<br><strong id="cardFrom"></strong></div>
         </div>
-        <button class="btn btn-secondary" onclick="replayConfetti()">Replay</button>
+        <button class="btn btn-secondary" onclick="replayConfetti()">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          Replay
+        </button>
       </div>
 
       <p class="gift-ai-note">AI-generated greeting page.</p>
@@ -632,51 +613,36 @@
       const { currentYear, newYear } = getSeasonalYears();
       return {
         newyear: {
-          label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ 🎉`,
+          label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ`,
           optionText: `Happy New Year ${newYear} (10 Min)`,
-          shortMeta: "10m • Triangle",
+          shortTitle: `New Year ${newYear}`,
           songName: `New Year ${newYear} Theme (10 Min)`,
           defaultWish: `नया साल ${newYear} आपके और आपके परिवार के जीवन में सुख, शांति, उत्तम स्वास्थ्य और अपार सफलता लेकर आए। आपको नव वर्ष की हार्दिक शुभकामनाएँ!`,
           tempoMs: 420,
           scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99],
-          chords: [
-            [130.81, 164.81, 196.00],
-            [146.83, 174.61, 220.00],
-            [196.00, 246.94, 293.66],
-            [220.00, 261.63, 329.63]
-          ],
+          chords: [[130.81, 164.81, 196.00], [146.83, 174.61, 220.00], [196.00, 246.94, 293.66], [220.00, 261.63, 329.63]],
           wave: "triangle"
         },
         christmas: {
-          label: `क्रिसमस ${currentYear} की हार्दिक शुभकामनाएँ 🎄`,
+          label: `क्रिसमस ${currentYear} की हार्दिक शुभकामनाएँ`,
           optionText: `Happy Christmas ${currentYear} (10 Min)`,
-          shortMeta: "10m • Bells",
+          shortTitle: `Christmas ${currentYear}`,
           songName: `Christmas ${currentYear} Bells (10 Min)`,
           defaultWish: `क्रिसमस ${currentYear} का यह पावन अवसर आपके जीवन में ढेर सारी खुशियाँ, प्रेम और नई उम्मीदें लेकर आए। आपको और आपके परिवार को मैरी क्रिसमस!`,
           tempoMs: 520,
           scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
-          chords: [
-            [196.00, 246.94, 293.66],
-            [130.81, 164.81, 196.00],
-            [146.83, 185.00, 220.00],
-            [164.81, 196.00, 246.94]
-          ],
+          chords: [[196.00, 246.94, 293.66], [130.81, 164.81, 196.00], [146.83, 185.00, 220.00], [164.81, 196.00, 246.94]],
           wave: "sine"
         },
         endyear: {
-          label: `वर्ष ${currentYear} की सुखद विदाई ✨`,
+          label: `वर्ष ${currentYear} की सुखद विदाई`,
           optionText: `Happy End of the Year ${currentYear} (10 Min)`,
-          shortMeta: "10m • Ambient",
+          shortTitle: `Year End ${currentYear}`,
           songName: `Year-End ${currentYear} Reflection (10 Min)`,
           defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
           tempoMs: 650,
           scale: [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33],
-          chords: [
-            [174.61, 220.00, 261.63],
-            [146.83, 174.61, 220.00],
-            [130.81, 164.81, 196.00],
-            [220.00, 261.63, 329.63]
-          ],
+          chords: [[174.61, 220.00, 261.63], [146.83, 174.61, 220.00], [130.81, 164.81, 196.00], [220.00, 261.63, 329.63]],
           wave: "sine"
         }
       };
@@ -684,67 +650,21 @@
 
     const OCCASIONS = buildOccasions();
 
-    function renderOccasionMenu() {
-      const sel = document.getElementById("occasion");
-      const menu = document.getElementById("occasionMenu");
-      const currentKey = sel.value;
-      menu.innerHTML = "";
-
-      Array.from(sel.options).forEach(opt => {
-        const cfg = OCCASIONS[opt.value];
-        if (!cfg) return;
-        opt.textContent = cfg.optionText;
-
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "occasion-option" + (opt.value === currentKey ? " active" : "");
-        item.setAttribute("role", "option");
-        item.setAttribute("aria-selected", opt.value === currentKey ? "true" : "false");
-        item.innerHTML = `<span>${cfg.optionText}</span><span class="occasion-meta">${cfg.shortMeta}</span>`;
-        item.onclick = () => selectOccasion(opt.value);
-        menu.appendChild(item);
+    function syncOccasionCards() {
+      const key = document.getElementById("occasion").value;
+      document.getElementById("occTitleNewyear").textContent = OCCASIONS.newyear.shortTitle;
+      document.getElementById("occTitleChristmas").textContent = OCCASIONS.christmas.shortTitle;
+      document.getElementById("occTitleEndyear").textContent = OCCASIONS.endyear.shortTitle;
+      document.querySelectorAll(".occasion-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.occ === key);
       });
-
-      const activeCfg = OCCASIONS[currentKey] || OCCASIONS.newyear;
-      document.getElementById("occasionTriggerText").textContent = activeCfg.optionText;
     }
 
-    function toggleOccasionMenu(e) {
-      e.stopPropagation();
-      const btn = document.getElementById("occasionBtn");
-      const menu = document.getElementById("occasionMenu");
-      const isOpen = !menu.classList.contains("hidden");
-      if (isOpen) {
-        closeOccasionMenu();
-      } else {
-        renderOccasionMenu();
-        menu.classList.remove("hidden");
-        btn.setAttribute("aria-expanded", "true");
-      }
-    }
-
-    function closeOccasionMenu() {
-      const btn = document.getElementById("occasionBtn");
-      const menu = document.getElementById("occasionMenu");
-      menu.classList.add("hidden");
-      btn.setAttribute("aria-expanded", "false");
-    }
-
-    function selectOccasion(key) {
-      const sel = document.getElementById("occasion");
-      sel.value = key;
-      renderOccasionMenu();
-      closeOccasionMenu();
+    function selectOccasionCard(key) {
+      document.getElementById("occasion").value = key;
+      syncOccasionCards();
       onOccasionChange();
     }
-
-    document.addEventListener("click", (e) => {
-      const picker = document.getElementById("occasionPicker");
-      if (picker && !picker.contains(e.target)) closeOccasionMenu();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeOccasionMenu();
-    });
 
     let generatedUrl = "";
     let currentGiftData = null;
@@ -780,7 +700,7 @@
       document.getElementById("fromName").value = prev.from;
       document.getElementById("toName").value = prev.to;
       document.getElementById("occasion").value = prev.occ;
-      renderOccasionMenu();
+      syncOccasionCards();
       document.getElementById("wishText").value = prev.wish;
       document.getElementById("undoBtn").disabled = historyStack.length <= 1;
       isRestoring = false;
@@ -789,6 +709,7 @@
 
     function onOccasionChange() {
       const key = document.getElementById("occasion").value;
+      syncOccasionCards();
       const wishEl = document.getElementById("wishText");
       if (!wishEl.value.trim() || Object.values(OCCASIONS).some(o => o.defaultWish === wishEl.value.trim())) {
         wishEl.value = OCCASIONS[key].defaultWish;
@@ -833,6 +754,13 @@
       osc.stop(now + duration + 0.05);
     }
 
+    function setMusicButtonUI(playing) {
+      const btn = document.getElementById("musicToggleBtn");
+      btn.innerHTML = playing
+        ? `<svg class="sf-icon" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Pause`
+        : `<svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>Play`;
+    }
+
     function startOccasionMusic() {
       const key = (currentGiftData && OCCASIONS[currentGiftData.k]) ? currentGiftData.k : "newyear";
       const cfg = OCCASIONS[key];
@@ -845,7 +773,7 @@
       if (isPlaying) return;
 
       isPlaying = true;
-      document.getElementById("musicToggleBtn").textContent = "Pause";
+      setMusicButtonUI(true);
       document.getElementById("musicTitle").textContent = cfg.songName;
 
       noteTimer = setInterval(() => {
@@ -855,11 +783,7 @@
         }
         const melodyFreq = evolveFreq(cfg.scale, stepIndex, key);
         playNote(melodyFreq, cfg.tempoMs / 1000 * 1.4, key === "christmas" ? 0.14 : 0.11, cfg.wave);
-
-        if (stepIndex % 3 === 0) {
-          const harmFreq = evolveFreq(cfg.scale, stepIndex + 5, key) * 1.5;
-          playNote(harmFreq, 0.9, 0.05, "sine");
-        }
+        if (stepIndex % 3 === 0) playNote(evolveFreq(cfg.scale, stepIndex + 5, key) * 1.5, 0.9, 0.05, "sine");
         if (stepIndex % 8 === 0) {
           const chordIdx = (Math.floor(stepIndex / 8) + Math.floor(stepIndex / 64)) % cfg.chords.length;
           cfg.chords[chordIdx].forEach(cFreq => playNote(cFreq, 3.2, 0.045, "sine"));
@@ -881,7 +805,7 @@
       isPlaying = false;
       clearInterval(noteTimer);
       clearInterval(clockTimer);
-      document.getElementById("musicToggleBtn").textContent = "Play";
+      setMusicButtonUI(false);
     }
 
     function toggleMusic() {
@@ -907,7 +831,6 @@
       };
       if (obj.d) compact.d = 1;
       else compact.w = safeSlice(obj.w, MAX_WISH_LEN, OCCASIONS[compact.k].defaultWish);
-
       const bytes = new TextEncoder().encode(JSON.stringify(compact));
       let bin = "";
       bytes.forEach(b => bin += String.fromCharCode(b));
@@ -929,9 +852,7 @@
           t: safeSlice(parsed.t, MAX_NAME_LEN, "प्रिय मित्र"),
           k: key,
           o: OCCASIONS[key].label,
-          w: parsed.d
-            ? OCCASIONS[key].defaultWish
-            : safeSlice(parsed.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
+          w: parsed.d ? OCCASIONS[key].defaultWish : safeSlice(parsed.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
         };
       } catch {
         return null;
@@ -959,12 +880,7 @@
       generatedUrl = buildGiftUrl(currentGiftData);
       document.getElementById("linkPreview").textContent = generatedUrl;
       document.getElementById("shareBox").classList.remove("hidden");
-
-      if (generatedUrl.length > SAFE_URL_LEN_WARN) {
-        showToast("Warning: Link is long. Shorten the name or message if WhatsApp cuts it.");
-      } else {
-        showToast("Compact link generated");
-      }
+      showToast(generatedUrl.length > SAFE_URL_LEN_WARN ? "Warning: Link is long." : "Compact link generated");
     }
 
     function copyLink() {
@@ -992,9 +908,7 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     }
 
-    function previewFromForm() {
-      showGiftView(readFormData(), true);
-    }
+    function previewFromForm() { showGiftView(readFormData(), true); }
 
     function backToEdit() {
       stopMusic();
@@ -1058,9 +972,9 @@
       arena.innerHTML = "";
       const btn = document.createElement("button");
       btn.className = "star-btn";
-      btn.textContent = "⭐";
-      btn.style.left = Math.floor(Math.random() * Math.max(20, arena.clientWidth - 60)) + "px";
-      btn.style.top = Math.floor(Math.random() * Math.max(20, arena.clientHeight - 60)) + "px";
+      btn.innerHTML = `<svg class="sf-icon" viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      btn.style.left = Math.floor(Math.random() * Math.max(20, arena.clientWidth - 64)) + "px";
+      btn.style.top = Math.floor(Math.random() * Math.max(20, arena.clientHeight - 64)) + "px";
       btn.onclick = () => {
         starsCollected++;
         document.getElementById("starScore").textContent = starsCollected;
@@ -1093,7 +1007,7 @@
     resizeCanvas();
 
     function replayConfetti() {
-      const colors = ["#facc15", "#f472b6", "#38bdf8", "#a78bfa", "#4ade80", "#fb923c"];
+      const colors = ["#e0f2fe", "#7dd3fc", "#38bdf8", "#60a5fa", "#93c5fd", "#ffffff"];
       particles = Array.from({ length: 110 }, () => ({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * 150,
@@ -1122,17 +1036,14 @@
 
     function handleUrlRoute() {
       const route = getGiftTokenFromUrl();
-      if (route.present && route.data) {
-        showGiftView(route.data, false);
-      } else if (route.present) {
-        showBrokenView();
-      }
+      if (route.present && route.data) showGiftView(route.data, false);
+      else if (route.present) showBrokenView();
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       const { autoKey } = getSeasonalYears();
       document.getElementById("occasion").value = autoKey;
-      renderOccasionMenu();
+      syncOccasionCards();
       document.getElementById("wishText").value = OCCASIONS[autoKey].defaultWish;
       pushHistory();
       ["fromName", "toName", "wishText"].forEach(id => {
