@@ -197,7 +197,14 @@
     }
     .note {
       font-size: 11px;
-      color: #64748b;
+      color: #94a3b8;
+      margin-top: 12px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .gift-ai-note {
+      font-size: 11px;
+      color: #94a3b8;
       margin-top: 12px;
       text-align: center;
     }
@@ -341,9 +348,9 @@
       <div class="form-group">
         <label for="occasion">Occasion & Music</label>
         <select id="occasion" onchange="onOccasionChange()">
-          <option value="newyear">Happy New Year 2027 (10 Min)</option>
+          <option value="newyear">Happy New Year (10 Min)</option>
           <option value="christmas">Happy Christmas (10 Min)</option>
-          <option value="endyear">Happy End of the Year 2026 (10 Min)</option>
+          <option value="endyear">Happy End of the Year (10 Min)</option>
         </select>
       </div>
 
@@ -368,7 +375,10 @@
         </div>
       </div>
 
-      <p class="note">No server storage used. Everything is encoded in the URL hash.</p>
+      <p class="note">
+        AI-generated code (no manual coding/review by uploader). No server storage; everything is in the URL hash.<br>
+        Legal Disclaimer: Provided "as is" without warranty; use at your own risk. Uploader/AI are not liable for misuse, disputes, or data loss.
+      </p>
     </div>
 
     <!-- GIFT VIEW -->
@@ -416,54 +426,84 @@
         </div>
         <button class="btn btn-secondary" onclick="replayConfetti()">Replay</button>
       </div>
+
+      <p class="gift-ai-note">AI-generated greeting page.</p>
     </div>
   </div>
 
   <script>
-    const OCCASIONS = {
-      newyear: {
-        label: "नव वर्ष 2027 की हार्दिक शुभकामनाएँ 🎉",
-        songName: "New Year Theme (10 Min)",
-        defaultWish: "नया साल 2027 आपके और आपके परिवार के जीवन में सुख, शांति, उत्तम स्वास्थ्य और अपार सफलता लेकर आए। आपको नव वर्ष की हार्दिक शुभकामनाएँ!",
-        tempoMs: 420,
-        scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99],
-        chords: [
-          [130.81, 164.81, 196.00],
-          [146.83, 174.61, 220.00],
-          [196.00, 246.94, 293.66],
-          [220.00, 261.63, 329.63]
-        ],
-        wave: "triangle"
-      },
-      christmas: {
-        label: "क्रिसमस की हार्दिक शुभकामनाएँ 🎄",
-        songName: "Christmas Bells (10 Min)",
-        defaultWish: "क्रिसमस का यह पावन अवसर आपके जीवन में ढेर सारी खुशियाँ, प्रेम और नई उम्मीदें लेकर आए। आपको और आपके परिवार को मैरी क्रिसमस!",
-        tempoMs: 520,
-        scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
-        chords: [
-          [196.00, 246.94, 293.66],
-          [130.81, 164.81, 196.00],
-          [146.83, 185.00, 220.00],
-          [164.81, 196.00, 246.94]
-        ],
-        wave: "sine"
-      },
-      endyear: {
-        label: "वर्ष 2026 की सुखद विदाई ✨",
-        songName: "Year-End Reflection (10 Min)",
-        defaultWish: "बीते वर्ष 2026 की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!",
-        tempoMs: 650,
-        scale: [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33],
-        chords: [
-          [174.61, 220.00, 261.63],
-          [146.83, 174.61, 220.00],
-          [130.81, 164.81, 196.00],
-          [220.00, 261.63, 329.63]
-        ],
-        wave: "sine"
-      }
-    };
+    function getSeasonalYears() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const currentYear = year;
+      const newYear = month === 12 ? year + 1 : year;
+      let autoKey = "newyear";
+      if (month === 12 && day === 25) autoKey = "christmas";
+      else if (month === 12 && day >= 26) autoKey = "endyear";
+      return { currentYear, newYear, autoKey };
+    }
+
+    function buildOccasions() {
+      const { currentYear, newYear } = getSeasonalYears();
+      return {
+        newyear: {
+          label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ 🎉`,
+          optionText: `Happy New Year ${newYear} (10 Min)`,
+          songName: `New Year ${newYear} Theme (10 Min)`,
+          defaultWish: `नया साल ${newYear} आपके और आपके परिवार के जीवन में सुख, शांति, उत्तम स्वास्थ्य और अपार सफलता लेकर आए। आपको नव वर्ष की हार्दिक शुभकामनाएँ!`,
+          tempoMs: 420,
+          scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99],
+          chords: [
+            [130.81, 164.81, 196.00],
+            [146.83, 174.61, 220.00],
+            [196.00, 246.94, 293.66],
+            [220.00, 261.63, 329.63]
+          ],
+          wave: "triangle"
+        },
+        christmas: {
+          label: `क्रिसमस ${currentYear} की हार्दिक शुभकामनाएँ 🎄`,
+          optionText: `Happy Christmas ${currentYear} (10 Min)`,
+          songName: `Christmas ${currentYear} Bells (10 Min)`,
+          defaultWish: `क्रिसमस ${currentYear} का यह पावन अवसर आपके जीवन में ढेर सारी खुशियाँ, प्रेम और नई उम्मीदें लेकर आए। आपको और आपके परिवार को मैरी क्रिसमस!`,
+          tempoMs: 520,
+          scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
+          chords: [
+            [196.00, 246.94, 293.66],
+            [130.81, 164.81, 196.00],
+            [146.83, 185.00, 220.00],
+            [164.81, 196.00, 246.94]
+          ],
+          wave: "sine"
+        },
+        endyear: {
+          label: `वर्ष ${currentYear} की सुखद विदाई ✨`,
+          optionText: `Happy End of the Year ${currentYear} (10 Min)`,
+          songName: `Year-End ${currentYear} Reflection (10 Min)`,
+          defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
+          tempoMs: 650,
+          scale: [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33],
+          chords: [
+            [174.61, 220.00, 261.63],
+            [146.83, 174.61, 220.00],
+            [130.81, 164.81, 196.00],
+            [220.00, 261.63, 329.63]
+          ],
+          wave: "sine"
+        }
+      };
+    }
+
+    const OCCASIONS = buildOccasions();
+
+    function applyOccasionSelectLabels() {
+      const sel = document.getElementById("occasion");
+      Array.from(sel.options).forEach(opt => {
+        if (OCCASIONS[opt.value]) opt.textContent = OCCASIONS[opt.value].optionText;
+      });
+    }
 
     let generatedUrl = "";
     let currentGiftData = null;
@@ -686,8 +726,9 @@
       stopMusic();
       elapsedSec = 0;
       stepIndex = 0;
-      currentGiftData = data;
       const key = OCCASIONS[data.k] ? data.k : "newyear";
+      const occasionLabel = OCCASIONS[key].label;
+      currentGiftData = { ...data, k: key, o: occasionLabel };
 
       document.getElementById("musicTitle").textContent = OCCASIONS[key].songName;
       document.getElementById("musicTime").textContent = "00:00 / 10:00";
@@ -699,7 +740,7 @@
       document.getElementById("stepReveal").classList.add("hidden");
       document.getElementById("previewBanner").classList.toggle("hidden", !isPreview);
 
-      document.getElementById("boxOccasionBadge").textContent = OCCASIONS[key].label;
+      document.getElementById("boxOccasionBadge").textContent = occasionLabel;
       document.getElementById("boxHeadline").textContent = `${data.t}, आपके लिए एक उपहार!`;
       document.getElementById("boxSubtext").textContent = `Sent by ${data.f}. Tap below to open.`;
     }
@@ -781,7 +822,10 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("wishText").value = OCCASIONS.newyear.defaultWish;
+      applyOccasionSelectLabels();
+      const { autoKey } = getSeasonalYears();
+      document.getElementById("occasion").value = autoKey;
+      document.getElementById("wishText").value = OCCASIONS[autoKey].defaultWish;
       pushHistory();
       ["fromName", "toName", "wishText"].forEach(id => {
         document.getElementById(id).addEventListener("change", pushHistory);
