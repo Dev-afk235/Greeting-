@@ -706,9 +706,9 @@
     }
 
     function shareWhatsApp() {
-      If (!GeneratedUrl || !CurrentGiftData) return;
-      Const msg = `namaste *${currentGiftData.T}*, *${currentGiftData.F}* ne aapke liye *${currentGiftData.O}* ka ek vishesh desital upahar bheja hai. Kholne ke liye link par clik karen:\n\n${generatedUrl}`;
-      Window.Open("https://wa.Me/?Text=" + encodeURIComponent(msg), "_blank"); 
+      if (!generatedUrl || !currentGiftData) return;
+      const msg = `नमस्ते *${currentGiftData.t}*, *${currentGiftData.f}* ने आपके लिए *${currentGiftData.o}* का एक विशेष डिजिटल उपहार भेजा है। खोलने के लिए लिंक पर क्लिक करें:\n\n${generatedUrl}`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
 
     }
 
