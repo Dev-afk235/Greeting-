@@ -8,9 +8,12 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Devanagari', sans-serif;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1e1b4b, #0f172a 60%, #020617);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.22), transparent 42%),
+        radial-gradient(circle at top, #1e1b4b, #0f172a 60%, #020617);
       color: #f8fafc;
       display: flex;
       justify-content: center;
@@ -29,13 +32,13 @@
     .container {
       width: 100%;
       max-width: 460px;
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
       padding: 26px 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       position: relative;
       z-index: 10;
     }
@@ -65,7 +68,7 @@
       margin-bottom: 20px;
       line-height: 1.45;
     }
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 14px; position: relative; }
     label {
       display: block;
       font-size: 12px;
@@ -77,20 +80,147 @@
     input, select, textarea {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 10px;
+      border-radius: 13px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.72);
       color: #f8fafc;
       font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: #f59e0b;
+      border-color: rgba(251, 191, 36, 0.75);
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
     }
     textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+    /* Glassy Occasion Menu */
+    .sr-select {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+    .occasion-picker {
+      position: relative;
+    }
+    .occasion-trigger {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(15, 23, 42, 0.72));
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      color: #f8fafc;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .occasion-trigger:hover {
+      border-color: rgba(253, 230, 138, 0.55);
+    }
+    .occasion-trigger[aria-expanded="true"] {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2), 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+    .occasion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .occasion-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #ec4899);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+      flex-shrink: 0;
+    }
+    .occasion-label-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .occasion-chevron {
+      font-size: 12px;
+      color: #fde68a;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .occasion-trigger[aria-expanded="true"] .occasion-chevron {
+      transform: rotate(180deg);
+    }
+    .occasion-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(30, 27, 75, 0.88), rgba(15, 23, 42, 0.92));
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transform-origin: top center;
+      animation: menuPop 0.16s ease-out;
+    }
+    @keyframes menuPop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .occasion-option {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-size: 13.5px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .occasion-option:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    .occasion-option.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(236, 72, 153, 0.18));
+      border-color: rgba(253, 230, 138, 0.45);
+      color: #fef3c7;
+      font-weight: 600;
+    }
+    .occasion-meta {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .occasion-option.active .occasion-meta {
+      color: #fde68a;
+    }
+
     .action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -101,7 +231,7 @@
       width: 100%;
       padding: 11px 14px;
       border: none;
-      border-radius: 11px;
+      border-radius: 13px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
@@ -118,6 +248,7 @@
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #fff;
       margin-top: 8px;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
     }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.1);
@@ -137,7 +268,8 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 9px 16px;
@@ -161,7 +293,7 @@
       gap: 10px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px 12px;
       margin-bottom: 12px;
       font-size: 12px;
@@ -171,7 +303,7 @@
       background: #0284c7;
       color: #fff;
       border: none;
-      border-radius: 7px;
+      border-radius: 8px;
       padding: 5px 10px;
       font-size: 11px;
       font-weight: 600;
@@ -183,14 +315,14 @@
       padding: 14px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(253, 230, 138, 0.3);
-      border-radius: 14px;
+      border-radius: 16px;
     }
     .share-box p { font-size: 12px; color: #fde68a; margin-bottom: 8px; font-weight: 600; }
     .link-preview {
       font-size: 11.5px;
       background: rgba(255, 255, 255, 0.06);
       padding: 9px 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       word-break: break-all;
       max-height: 68px;
       overflow-y: auto;
@@ -225,9 +357,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 9px 12px;
       margin: 12px 0;
       gap: 10px;
@@ -271,7 +404,7 @@
       height: 210px;
       background: rgba(15, 23, 42, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
+      border-radius: 18px;
       margin: 14px 0;
       overflow: hidden;
     }
@@ -303,7 +436,7 @@
       font-family: 'Noto Sans Devanagari', sans-serif;
       background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
       border: 1px solid rgba(253, 230, 138, 0.4);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 24px 18px;
       margin: 14px 0;
       box-shadow: inset 0 0 28px rgba(245, 158, 11, 0.1);
@@ -351,18 +484,35 @@
       <p class="subtitle">Create an interactive greeting gift with 10-minute occasion music. All data stays inside the URL.</p>
 
       <div class="form-group">
-        <label for="fromName">From (Sender • max 30 chars)</label>
-        <input id="fromName" type="text" placeholder="Your name" maxlength="30" />
+        <label for="fromName">From (Sender • max 35 chars)</label>
+        <input id="fromName" type="text" placeholder="Your name" maxlength="35" />
       </div>
 
       <div class="form-group">
-        <label for="toName">To (Recipient • max 30 chars)</label>
-        <input id="toName" type="text" placeholder="Recipient's name" maxlength="30" />
+        <label for="toName">To (Recipient • max 35 chars)</label>
+        <input id="toName" type="text" placeholder="Recipient's name" maxlength="35" />
       </div>
 
       <div class="form-group">
-        <label for="occasion">Occasion & Music</label>
-        <select id="occasion" onchange="onOccasionChange()">
+        <label for="occasionBtn">Occasion & Music</label>
+        <div class="occasion-picker" id="occasionPicker">
+          <button
+            type="button"
+            class="occasion-trigger"
+            id="occasionBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            onclick="toggleOccasionMenu(event)"
+          >
+            <span class="occasion-trigger-left">
+              <span class="occasion-dot"></span>
+              <span class="occasion-label-text" id="occasionTriggerText">Happy New Year (10 Min)</span>
+            </span>
+            <span class="occasion-chevron">▾</span>
+          </button>
+          <div class="occasion-menu hidden" id="occasionMenu" role="listbox"></div>
+        </div>
+        <select id="occasion" class="sr-select" onchange="onOccasionChange()">
           <option value="newyear">Happy New Year (10 Min)</option>
           <option value="christmas">Happy Christmas (10 Min)</option>
           <option value="endyear">Happy End of the Year (10 Min)</option>
@@ -484,6 +634,7 @@
         newyear: {
           label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ 🎉`,
           optionText: `Happy New Year ${newYear} (10 Min)`,
+          shortMeta: "10m • Triangle",
           songName: `New Year ${newYear} Theme (10 Min)`,
           defaultWish: `नया साल ${newYear} आपके और आपके परिवार के जीवन में सुख, शांति, उत्तम स्वास्थ्य और अपार सफलता लेकर आए। आपको नव वर्ष की हार्दिक शुभकामनाएँ!`,
           tempoMs: 420,
@@ -499,6 +650,7 @@
         christmas: {
           label: `क्रिसमस ${currentYear} की हार्दिक शुभकामनाएँ 🎄`,
           optionText: `Happy Christmas ${currentYear} (10 Min)`,
+          shortMeta: "10m • Bells",
           songName: `Christmas ${currentYear} Bells (10 Min)`,
           defaultWish: `क्रिसमस ${currentYear} का यह पावन अवसर आपके जीवन में ढेर सारी खुशियाँ, प्रेम और नई उम्मीदें लेकर आए। आपको और आपके परिवार को मैरी क्रिसमस!`,
           tempoMs: 520,
@@ -514,6 +666,7 @@
         endyear: {
           label: `वर्ष ${currentYear} की सुखद विदाई ✨`,
           optionText: `Happy End of the Year ${currentYear} (10 Min)`,
+          shortMeta: "10m • Ambient",
           songName: `Year-End ${currentYear} Reflection (10 Min)`,
           defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
           tempoMs: 650,
@@ -531,12 +684,67 @@
 
     const OCCASIONS = buildOccasions();
 
-    function applyOccasionSelectLabels() {
+    function renderOccasionMenu() {
       const sel = document.getElementById("occasion");
+      const menu = document.getElementById("occasionMenu");
+      const currentKey = sel.value;
+      menu.innerHTML = "";
+
       Array.from(sel.options).forEach(opt => {
-        if (OCCASIONS[opt.value]) opt.textContent = OCCASIONS[opt.value].optionText;
+        const cfg = OCCASIONS[opt.value];
+        if (!cfg) return;
+        opt.textContent = cfg.optionText;
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "occasion-option" + (opt.value === currentKey ? " active" : "");
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", opt.value === currentKey ? "true" : "false");
+        item.innerHTML = `<span>${cfg.optionText}</span><span class="occasion-meta">${cfg.shortMeta}</span>`;
+        item.onclick = () => selectOccasion(opt.value);
+        menu.appendChild(item);
       });
+
+      const activeCfg = OCCASIONS[currentKey] || OCCASIONS.newyear;
+      document.getElementById("occasionTriggerText").textContent = activeCfg.optionText;
     }
+
+    function toggleOccasionMenu(e) {
+      e.stopPropagation();
+      const btn = document.getElementById("occasionBtn");
+      const menu = document.getElementById("occasionMenu");
+      const isOpen = !menu.classList.contains("hidden");
+      if (isOpen) {
+        closeOccasionMenu();
+      } else {
+        renderOccasionMenu();
+        menu.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    function closeOccasionMenu() {
+      const btn = document.getElementById("occasionBtn");
+      const menu = document.getElementById("occasionMenu");
+      menu.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function selectOccasion(key) {
+      const sel = document.getElementById("occasion");
+      sel.value = key;
+      renderOccasionMenu();
+      closeOccasionMenu();
+      onOccasionChange();
+    }
+
+    document.addEventListener("click", (e) => {
+      const picker = document.getElementById("occasionPicker");
+      if (picker && !picker.contains(e.target)) closeOccasionMenu();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOccasionMenu();
+    });
 
     let generatedUrl = "";
     let currentGiftData = null;
@@ -572,6 +780,7 @@
       document.getElementById("fromName").value = prev.from;
       document.getElementById("toName").value = prev.to;
       document.getElementById("occasion").value = prev.occ;
+      renderOccasionMenu();
       document.getElementById("wishText").value = prev.wish;
       document.getElementById("undoBtn").disabled = historyStack.length <= 1;
       isRestoring = false;
@@ -921,9 +1130,9 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      applyOccasionSelectLabels();
       const { autoKey } = getSeasonalYears();
       document.getElementById("occasion").value = autoKey;
+      renderOccasionMenu();
       document.getElementById("wishText").value = OCCASIONS[autoKey].defaultWish;
       pushHistory();
       ["fromName", "toName", "wishText"].forEach(id => {
