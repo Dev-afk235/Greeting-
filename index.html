@@ -149,6 +149,8 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+      max-width: 92vw;
+      text-align: center;
     }
     .toast.show { opacity: 1; }
 
@@ -207,6 +209,16 @@
       color: #94a3b8;
       margin-top: 12px;
       text-align: center;
+    }
+    .broken-box {
+      text-align: center;
+      padding: 16px 6px;
+    }
+    .broken-box p {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin: 10px 0 16px;
     }
 
     .music-bar {
@@ -307,6 +319,7 @@
       font-weight: 700;
       color: #fff;
       margin-bottom: 12px;
+      word-break: break-word;
     }
     .card-wish {
       font-size: 15.5px;
@@ -314,12 +327,14 @@
       color: #f1f5f9;
       white-space: pre-wrap;
       margin-bottom: 18px;
+      word-break: break-word;
     }
     .card-from {
       font-size: 13px;
       color: #cbd5e1;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       padding-top: 10px;
+      word-break: break-word;
     }
     .card-from strong { color: #f9a8d4; }
   </style>
@@ -333,16 +348,16 @@
     <div id="createView">
       <div class="badge">Link-Based • Zero Database</div>
       <h1>Digital Gift Studio</h1>
-      <p class="subtitle">Create an interactive greeting gift with 10-minute occasion music. All data stays securely inside the URL.</p>
+      <p class="subtitle">Create an interactive greeting gift with 10-minute occasion music. All data stays inside the URL.</p>
 
       <div class="form-group">
-        <label for="fromName">From (Sender)</label>
-        <input id="fromName" type="text" placeholder="Your name" maxlength="40" />
+        <label for="fromName">From (Sender • max 10 chars)</label>
+        <input id="fromName" type="text" placeholder="Your name" maxlength="10" />
       </div>
 
       <div class="form-group">
-        <label for="toName">To (Recipient)</label>
-        <input id="toName" type="text" placeholder="Recipient's name" maxlength="40" />
+        <label for="toName">To (Recipient • max 10 chars)</label>
+        <input id="toName" type="text" placeholder="Recipient's name" maxlength="10" />
       </div>
 
       <div class="form-group">
@@ -355,8 +370,8 @@
       </div>
 
       <div class="form-group">
-        <label for="wishText">Greeting Message (Hindi)</label>
-        <textarea id="wishText" placeholder="अपनी शुभकामनाएँ यहाँ लिखें..."></textarea>
+        <label for="wishText">Greeting Message (Hindi • max 450 chars)</label>
+        <textarea id="wishText" placeholder="अपनी शुभकामनाएँ यहाँ लिखें..." maxlength="450"></textarea>
       </div>
 
       <div class="action-row">
@@ -376,9 +391,18 @@
       </div>
 
       <p class="note">
-        AI-generated code (no manual coding/review by uploader). No server storage; everything is in the URL hash.<br>
+        AI-generated code (no manual coding/review by uploader). No server storage; default wishes stay out of the URL to keep links short.<br>
         Legal Disclaimer: Provided "as is" without warranty; use at your own risk. Uploader/AI are not liable for misuse, disputes, or data loss.
       </p>
+    </div>
+
+    <!-- BROKEN / TRUNCATED LINK VIEW -->
+    <div id="brokenView" class="hidden broken-box">
+      <div class="badge">Incomplete Link</div>
+      <h1>Gift Link Cut Off</h1>
+      <p>WhatsApp या ब्राउज़र में यह लिंक अधूरा खुल रहा है, इसलिए उपहार का डेटा नहीं मिल पाया।</p>
+      <button class="btn btn-primary" onclick="backToEdit()">Create New Gift</button>
+      <p class="gift-ai-note">AI-generated greeting page.</p>
     </div>
 
     <!-- GIFT VIEW -->
@@ -399,8 +423,8 @@
       <!-- Step 1: Gift Box -->
       <div id="stepBox">
         <div class="badge" id="boxOccasionBadge">Special Gift</div>
-        <h1 id="boxHeadline" style="font-family: 'Noto Sans Devanagari', sans-serif;">आपके लिए एक उपहार!</h1>
-        <p class="subtitle" id="boxSubtext">Tap the gift box to unwrap.</p>
+        <h1 id="boxHeadline" style="font-family: 'Noto Sans Devanagari', sans-serif; word-break: break-word;">आपके लिए एक उपहार!</h1>
+        <p class="subtitle" id="boxSubtext" style="word-break: break-word;">Tap the gift box to unwrap.</p>
         <div class="gift-box-wrap" onclick="startStarGame()">
           <div class="gift-emoji">🎁</div>
         </div>
@@ -432,6 +456,15 @@
   </div>
 
   <script>
+    const MAX_NAME_LEN = 10;
+    const MAX_WISH_LEN = 450;
+    const SAFE_URL_LEN_WARN = 1200;
+
+    function safeSlice(val, limit, fallback) {
+      const s = String(val ?? "").trim();
+      return s ? s.slice(0, limit) : fallback;
+    }
+
     function getSeasonalYears() {
       const now = new Date();
       const year = now.getFullYear();
@@ -558,7 +591,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     const TOTAL_SECONDS = 600;
@@ -648,15 +681,25 @@
     }
 
     function readFormData() {
-      const from = document.getElementById("fromName").value.trim() || "आपके शुभचिंतक";
-      const to = document.getElementById("toName").value.trim() || "प्रिय मित्र";
+      const from = safeSlice(document.getElementById("fromName").value, MAX_NAME_LEN, "शुभचिंतक");
+      const to = safeSlice(document.getElementById("toName").value, MAX_NAME_LEN, "प्रिय मित्र");
       const key = document.getElementById("occasion").value;
-      const wish = document.getElementById("wishText").value.trim() || OCCASIONS[key].defaultWish;
-      return { f: from, t: to, k: key, o: OCCASIONS[key].label, w: wish };
+      const rawWish = safeSlice(document.getElementById("wishText").value, MAX_WISH_LEN, "");
+      const isDefault = !rawWish || Object.values(OCCASIONS).some(o => o.defaultWish === rawWish);
+      const wish = isDefault ? OCCASIONS[key].defaultWish : rawWish;
+      return { f: from, t: to, k: key, o: OCCASIONS[key].label, w: wish, d: isDefault ? 1 : 0 };
     }
 
     function encodeGift(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      const compact = {
+        f: safeSlice(obj.f, MAX_NAME_LEN, "शुभचिंतक"),
+        t: safeSlice(obj.t, MAX_NAME_LEN, "प्रिय मित्र"),
+        k: OCCASIONS[obj.k] ? obj.k : "newyear"
+      };
+      if (obj.d) compact.d = 1;
+      else compact.w = safeSlice(obj.w, MAX_WISH_LEN, OCCASIONS[compact.k].defaultWish);
+
+      const bytes = new TextEncoder().encode(JSON.stringify(compact));
       let bin = "";
       bytes.forEach(b => bin += String.fromCharCode(b));
       return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -664,39 +707,65 @@
 
     function decodeGift(str) {
       try {
+        if (!str || typeof str !== "string") return null;
         let base64 = str.replace(/-/g, "+").replace(/_/g, "/");
         while (base64.length % 4) base64 += "=";
         const bin = atob(base64);
         const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-        return JSON.parse(new TextDecoder().decode(bytes));
+        const parsed = JSON.parse(new TextDecoder().decode(bytes));
+        if (!parsed || typeof parsed !== "object") return null;
+        const key = OCCASIONS[parsed.k] ? parsed.k : "newyear";
+        return {
+          f: safeSlice(parsed.f, MAX_NAME_LEN, "शुभचिंतक"),
+          t: safeSlice(parsed.t, MAX_NAME_LEN, "प्रिय मित्र"),
+          k: key,
+          o: OCCASIONS[key].label,
+          w: parsed.d
+            ? OCCASIONS[key].defaultWish
+            : safeSlice(parsed.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
+        };
       } catch {
         return null;
       }
     }
 
-    function getGiftFromUrl() {
+    function getGiftTokenFromUrl() {
       const hash = window.location.hash || "";
-      if (hash.includes("gift=")) return decodeGift(hash.split("gift=")[1].split("&")[0]);
+      if (hash.includes("gift=")) {
+        const raw = hash.split("gift=")[1].split("&")[0];
+        return { present: true, data: decodeGift(raw) };
+      }
       const q = new URLSearchParams(window.location.search).get("gift");
-      return q ? decodeGift(q) : null;
+      if (q !== null) return { present: true, data: decodeGift(q) };
+      return { present: false, data: null };
+    }
+
+    function buildGiftUrl(data) {
+      const baseUrl = window.location.href.split("#")[0].split("?")[0];
+      return baseUrl + "#gift=" + encodeGift(data);
     }
 
     function generateGift() {
       currentGiftData = readFormData();
-      const baseUrl = window.location.href.split("#")[0].split("?")[0];
-      generatedUrl = baseUrl + "#gift=" + encodeGift(currentGiftData);
+      generatedUrl = buildGiftUrl(currentGiftData);
       document.getElementById("linkPreview").textContent = generatedUrl;
       document.getElementById("shareBox").classList.remove("hidden");
-      showToast("Link generated");
+
+      if (generatedUrl.length > SAFE_URL_LEN_WARN) {
+        showToast("Warning: Link is long. Shorten the message if WhatsApp cuts it.");
+      } else {
+        showToast("Compact link generated");
+      }
     }
 
     function copyLink() {
-      if (!generatedUrl) return;
+      const url = generatedUrl || buildGiftUrl(readFormData());
+      generatedUrl = url;
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(generatedUrl).then(() => showToast("Link copied"));
+        navigator.clipboard.writeText(url).then(() => showToast("Link copied"));
       } else {
         const ta = document.createElement("textarea");
-        ta.value = generatedUrl;
+        ta.value = url;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
@@ -706,10 +775,12 @@
     }
 
     function shareWhatsApp() {
-      if (!generatedUrl || !currentGiftData) return;
-      const msg = `नमस्ते *${currentGiftData.t}*, *${currentGiftData.f}* ने आपके लिए *${currentGiftData.o}* का एक विशेष डिजिटल उपहार भेजा है। खोलने के लिए लिंक पर क्लिक करें:\n\n${generatedUrl}`;
+      const data = readFormData();
+      const url = buildGiftUrl(data);
+      generatedUrl = url;
+      currentGiftData = data;
+      const msg = `${url}\n\nनमस्ते *${data.t}*, *${data.f}* ने आपके लिए *${data.o}* का एक विशेष डिजिटल उपहार भेजा है।`;
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-
     }
 
     function previewFromForm() {
@@ -718,9 +789,20 @@
 
     function backToEdit() {
       stopMusic();
+      if (window.location.hash || window.location.search.includes("gift=")) {
+        history.replaceState(null, "", window.location.pathname);
+      }
       document.getElementById("giftView").classList.add("hidden");
+      document.getElementById("brokenView").classList.add("hidden");
       document.getElementById("createView").classList.remove("hidden");
       document.getElementById("previewBanner").classList.add("hidden");
+    }
+
+    function showBrokenView() {
+      stopMusic();
+      document.getElementById("createView").classList.add("hidden");
+      document.getElementById("giftView").classList.add("hidden");
+      document.getElementById("brokenView").classList.remove("hidden");
     }
 
     function showGiftView(data, isPreview = false) {
@@ -729,12 +811,19 @@
       stepIndex = 0;
       const key = OCCASIONS[data.k] ? data.k : "newyear";
       const occasionLabel = OCCASIONS[key].label;
-      currentGiftData = { ...data, k: key, o: occasionLabel };
+      currentGiftData = {
+        f: safeSlice(data.f, MAX_NAME_LEN, "शुभचिंतक"),
+        t: safeSlice(data.t, MAX_NAME_LEN, "प्रिय मित्र"),
+        k: key,
+        o: occasionLabel,
+        w: safeSlice(data.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
+      };
 
       document.getElementById("musicTitle").textContent = OCCASIONS[key].songName;
       document.getElementById("musicTime").textContent = "00:00 / 10:00";
 
       document.getElementById("createView").classList.add("hidden");
+      document.getElementById("brokenView").classList.add("hidden");
       document.getElementById("giftView").classList.remove("hidden");
       document.getElementById("stepBox").classList.remove("hidden");
       document.getElementById("stepGame").classList.add("hidden");
@@ -742,8 +831,8 @@
       document.getElementById("previewBanner").classList.toggle("hidden", !isPreview);
 
       document.getElementById("boxOccasionBadge").textContent = occasionLabel;
-      document.getElementById("boxHeadline").textContent = `${data.t}, आपके लिए एक उपहार!`;
-      document.getElementById("boxSubtext").textContent = `Sent by ${data.f}. Tap below to open.`;
+      document.getElementById("boxHeadline").textContent = `${currentGiftData.t}, आपके लिए एक उपहार!`;
+      document.getElementById("boxSubtext").textContent = `Sent by ${currentGiftData.f}. Tap below to open.`;
     }
 
     function startStarGame() {
@@ -822,6 +911,15 @@
       if (active > 0) animId = requestAnimationFrame(animateConfetti);
     }
 
+    function handleUrlRoute() {
+      const route = getGiftTokenFromUrl();
+      if (route.present && route.data) {
+        showGiftView(route.data, false);
+      } else if (route.present) {
+        showBrokenView();
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       applyOccasionSelectLabels();
       const { autoKey } = getSeasonalYears();
@@ -831,14 +929,9 @@
       ["fromName", "toName", "wishText"].forEach(id => {
         document.getElementById(id).addEventListener("change", pushHistory);
       });
-
-      const giftData = getGiftFromUrl();
-      if (giftData) showGiftView(giftData, false);
+      handleUrlRoute();
     });
-    window.addEventListener("hashchange", () => {
-      const giftData = getGiftFromUrl();
-      if (giftData) showGiftView(giftData, false);
-    });
+    window.addEventListener("hashchange", handleUrlRoute);
   </script>
 </body>
 </html>
