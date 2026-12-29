@@ -158,7 +158,7 @@
     textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
 
     .sr-select { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
-    .occasion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .occasion-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .occasion-card {
       padding: 11px 8px;
       border-radius: 18px;
@@ -616,6 +616,14 @@
         <input id="toName" type="text" placeholder="Recipient's name" maxlength="35" />
       </div>
 
+      <div class="form-group hidden" id="customOccasionGroup">
+        <label for="customOccasion">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Occasion (Custom • max 50 chars)
+        </label>
+        <input id="customOccasion" type="text" placeholder="Write occasion name" maxlength="50" />
+      </div>
+
       <div class="form-group">
         <label>
           <svg class="sf-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -637,11 +645,17 @@
             <span class="occasion-card-title" id="occTitleChristmas">Christmas</span>
             <span class="occasion-card-sub">10 Min</span>
           </button>
+          <button type="button" class="occasion-card" data-occ="other" onclick="selectOccasionCard('other')">
+            <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="occasion-card-title" id="occTitleOther">Other</span>
+            <span class="occasion-card-sub">Classic • 10 Min</span>
+          </button>
         </div>
         <select id="occasion" class="sr-select" onchange="onOccasionChange()">
           <option value="endyear">Happy End of the Year (10 Min)</option>
           <option value="newyear">Happy New Year (10 Min)</option>
           <option value="christmas">Happy Christmas (10 Min)</option>
+          <option value="other">Other (Classic • 10 Min)</option>
         </select>
       </div>
 
@@ -783,6 +797,7 @@
   <script>
     const GITHUB_REPO_URL = "https://github.com/Dev-afk235/Greeting-";
     const MAX_NAME_LEN = 35;
+    const MAX_OCC_LEN = 50;
     const MAX_WISH_LEN = 450;
     const SAFE_URL_LEN_WARN = 1200;
 
@@ -920,6 +935,17 @@
           scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
           chords: [[196.00, 246.94, 293.66], [130.81, 164.81, 196.00], [146.83, 185.00, 220.00], [164.81, 196.00, 246.94]],
           wave: "sine"
+        },
+        other: {
+          label: "विशेष शुभकामनाएँ",
+          optionText: "Other (Classic • 10 Min)",
+          shortTitle: "Other",
+          songName: "Classic Melody (10 Min)",
+          defaultWish: "",
+          tempoMs: 560,
+          scale: [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33],
+          chords: [[130.81, 164.81, 196.00], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66], [164.81, 196.00, 246.94]],
+          wave: "sine"
         }
       };
     }
@@ -931,6 +957,8 @@
       document.getElementById("occTitleEndyear").textContent = OCCASIONS.endyear.shortTitle;
       document.getElementById("occTitleNewyear").textContent = OCCASIONS.newyear.shortTitle;
       document.getElementById("occTitleChristmas").textContent = OCCASIONS.christmas.shortTitle;
+      document.getElementById("occTitleOther").textContent = OCCASIONS.other.shortTitle;
+      document.getElementById("customOccasionGroup").classList.toggle("hidden", key !== "other");
       document.querySelectorAll(".occasion-card").forEach(card => {
         card.classList.toggle("active", card.dataset.occ === key);
       });
@@ -955,6 +983,7 @@
         from: document.getElementById("fromName").value,
         to: document.getElementById("toName").value,
         occ: document.getElementById("occasion").value,
+        customOcc: document.getElementById("customOccasion").value,
         wish: document.getElementById("wishText").value
       };
     }
@@ -977,6 +1006,7 @@
       document.getElementById("fromName").value = prev.from;
       document.getElementById("toName").value = prev.to;
       document.getElementById("occasion").value = prev.occ;
+      document.getElementById("customOccasion").value = prev.customOcc || "";
       syncOccasionCards();
       document.getElementById("wishText").value = prev.wish;
       document.getElementById("undoBtn").disabled = historyStack.length <= 1;
@@ -989,7 +1019,9 @@
       const key = document.getElementById("occasion").value;
       syncOccasionCards();
       const wishEl = document.getElementById("wishText");
-      if (!wishEl.value.trim() || Object.values(OCCASIONS).some(o => o.defaultWish === wishEl.value.trim())) {
+      if (key === "other") {
+        wishEl.value = "";
+      } else if (!wishEl.value.trim() || Object.values(OCCASIONS).some(o => o.defaultWish && o.defaultWish === wishEl.value.trim())) {
         wishEl.value = OCCASIONS[key].defaultWish;
       }
       syncMusicTrack(key, true);
@@ -1134,10 +1166,11 @@
       const from = safeSlice(document.getElementById("fromName").value, MAX_NAME_LEN, "आपके शुभचिंतक");
       const to = safeSlice(document.getElementById("toName").value, MAX_NAME_LEN, "प्रिय मित्र");
       const key = document.getElementById("occasion").value;
+      const customOcc = key === "other" ? safeSlice(document.getElementById("customOccasion").value, MAX_OCC_LEN, OCCASIONS.other.label) : OCCASIONS[key].label;
       const rawWish = safeSlice(document.getElementById("wishText").value, MAX_WISH_LEN, "");
-      const isDefault = !rawWish || Object.values(OCCASIONS).some(o => o.defaultWish === rawWish);
+      const isDefault = key !== "other" && (!rawWish || Object.values(OCCASIONS).some(o => o.defaultWish && o.defaultWish === rawWish));
       const wish = isDefault ? OCCASIONS[key].defaultWish : rawWish;
-      return { f: from, t: to, k: key, o: OCCASIONS[key].label, w: wish, d: isDefault ? 1 : 0 };
+      return { f: from, t: to, k: key, o: customOcc, w: wish, d: isDefault ? 1 : 0 };
     }
 
     function encodeGift(obj) {
@@ -1146,6 +1179,9 @@
         t: safeSlice(obj.t, MAX_NAME_LEN, "प्रिय मित्र"),
         k: OCCASIONS[obj.k] ? obj.k : "endyear"
       };
+      if (compact.k === "other" && obj.o) {
+        compact.c = safeSlice(obj.o, MAX_OCC_LEN, OCCASIONS.other.label);
+      }
       if (obj.d) compact.d = 1;
       else compact.w = safeSlice(obj.w, MAX_WISH_LEN, OCCASIONS[compact.k].defaultWish);
       const bytes = new TextEncoder().encode(JSON.stringify(compact));
@@ -1164,11 +1200,12 @@
         const parsed = JSON.parse(new TextDecoder().decode(bytes));
         if (!parsed || typeof parsed !== "object") return null;
         const key = OCCASIONS[parsed.k] ? parsed.k : "endyear";
+        const occLabel = key === "other" ? safeSlice(parsed.c, MAX_OCC_LEN, OCCASIONS.other.label) : OCCASIONS[key].label;
         return {
           f: safeSlice(parsed.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
           t: safeSlice(parsed.t, MAX_NAME_LEN, "प्रिय मित्र"),
           k: key,
-          o: OCCASIONS[key].label,
+          o: occLabel,
           w: parsed.d ? OCCASIONS[key].defaultWish : safeSlice(parsed.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
         };
       } catch {
@@ -1190,10 +1227,6 @@
     function buildGiftUrl(data) {
       const baseUrl = window.location.href.split("#")[0].split("?")[0];
       return baseUrl + "#gift=" + encodeGift(data);
-    }
-
-    function buildShareMessage(data, url) {
-      return `${url}\n\nनमस्ते *${data.t}*, *${data.f}* ने आपके लिए *${data.o}* का एक विशेष डिजिटल उपहार भेजा है।`;
     }
 
     function generateGift() {
@@ -1227,8 +1260,7 @@
       const url = generatedUrl || buildGiftUrl(data);
       generatedUrl = url;
       currentGiftData = data;
-      const msg = buildShareMessage(data, url);
-      copyTextToClipboard(msg, "Message & link copied");
+      copyTextToClipboard(url, "Link copied");
     }
 
     function shareWhatsApp() {
@@ -1236,8 +1268,7 @@
       const url = buildGiftUrl(data);
       generatedUrl = url;
       currentGiftData = data;
-      const msg = buildShareMessage(data, url);
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      window.open("https://wa.me/?text=" + encodeURIComponent(url), "_blank");
     }
 
     function previewFromForm() { showGiftView(readFormData(), true); }
@@ -1264,7 +1295,9 @@
 
     function showGiftView(data, isPreview = false) {
       const key = OCCASIONS[data.k] ? data.k : "endyear";
-      const occasionLabel = OCCASIONS[key].label;
+      const occasionLabel = key === "other"
+        ? safeSlice(data.o, MAX_OCC_LEN, OCCASIONS.other.label)
+        : OCCASIONS[key].label;
       currentGiftData = {
         f: safeSlice(data.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
         t: safeSlice(data.t, MAX_NAME_LEN, "प्रिय मित्र"),
@@ -1380,7 +1413,7 @@
       syncMusicTrack(autoKey, false);
       document.getElementById("wishText").value = OCCASIONS[autoKey].defaultWish;
       pushHistory();
-      ["fromName", "toName", "wishText"].forEach(id => {
+      ["fromName", "toName", "customOccasion", "wishText"].forEach(id => {
         document.getElementById(id).addEventListener("change", pushHistory);
       });
       handleUrlRoute();
