@@ -234,6 +234,18 @@
       color: #fff;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
+    .btn-mini-create {
+      width: auto;
+      margin: 12px auto 0;
+      padding: 7px 14px;
+      font-size: 11.5px;
+      border-radius: 999px;
+      background: radial-gradient(110px 40px at 15% 0%, rgba(224, 242, 254, 0.22), rgba(37, 99, 235, 0.28) 90%);
+      border: 1px solid rgba(186, 230, 253, 0.45);
+      color: #e0f2fe;
+      display: inline-flex;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
     .hidden { display: none !important; }
 
     .toast {
@@ -791,6 +803,9 @@
       </div>
 
       <p class="gift-ai-note">AI-generated greeting page.</p>
+      <button type="button" class="btn btn-mini-create hidden" id="createNewGiftBtn" onclick="backToEdit()">
+        Create New Gift
+      </button>
     </div>
   </div>
 
@@ -800,6 +815,23 @@
     const MAX_OCC_LEN = 50;
     const MAX_WISH_LEN = 450;
     const SAFE_URL_LEN_WARN = 1200;
+
+    let isPreviewMode = false;
+    let lastBackPressTime = 0;
+    let guardStatePushed = false;
+    let ignoringPopstate = false;
+
+    function isGiftViewActive() {
+      return !document.getElementById("giftView").classList.contains("hidden");
+    }
+
+    function pushBackGuardState(tag = "guard") {
+      if (guardStatePushed) return;
+      try {
+        history.pushState({ giftGuard: tag }, "", window.location.href);
+        guardStatePushed = true;
+      } catch {}
+    }
 
     let deferredInstallPrompt = null;
 
@@ -1271,9 +1303,19 @@
       window.open("https://wa.me/?text=" + encodeURIComponent(url), "_blank");
     }
 
-    function previewFromForm() { showGiftView(readFormData(), true); }
+    function previewFromForm() {
+      isPreviewMode = true;
+      showGiftView(readFormData(), true);
+      try {
+        history.pushState({ giftPreview: true }, "", "#preview");
+      } catch {}
+      guardStatePushed = false;
+      pushBackGuardState("preview-guard");
+    }
 
     function backToEdit() {
+      isPreviewMode = false;
+      guardStatePushed = false;
       if (window.location.hash || window.location.search.includes("gift=")) {
         history.replaceState(null, "", window.location.pathname);
       }
@@ -1282,7 +1324,9 @@
       document.getElementById("brokenView").classList.add("hidden");
       document.getElementById("createView").classList.remove("hidden");
       document.getElementById("previewBanner").classList.add("hidden");
+      document.getElementById("createNewGiftBtn").classList.add("hidden");
       syncMusicTrack(document.getElementById("occasion").value, false);
+      pushBackGuardState("create-guard");
     }
 
     function showBrokenView() {
@@ -1290,10 +1334,12 @@
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("giftView").classList.add("hidden");
       document.getElementById("brokenView").classList.remove("hidden");
+      document.getElementById("createNewGiftBtn").classList.add("hidden");
       syncMusicTrack("endyear", false);
     }
 
     function showGiftView(data, isPreview = false) {
+      isPreviewMode = Boolean(isPreview);
       const key = OCCASIONS[data.k] ? data.k : "endyear";
       const occasionLabel = key === "other"
         ? safeSlice(data.o, MAX_OCC_LEN, OCCASIONS.other.label)
@@ -1315,6 +1361,7 @@
       document.getElementById("stepBox").classList.remove("hidden");
       document.getElementById("stepGame").classList.add("hidden");
       document.getElementById("stepReveal").classList.add("hidden");
+      document.getElementById("createNewGiftBtn").classList.add("hidden");
       document.getElementById("previewBanner").classList.toggle("hidden", !isPreview);
 
       document.getElementById("boxOccasionBadge").textContent = occasionLabel;
@@ -1326,6 +1373,7 @@
       startOccasionMusic(currentGiftData ? currentGiftData.k : activeMusicKey, true);
       document.getElementById("stepBox").classList.add("hidden");
       document.getElementById("stepGame").classList.remove("hidden");
+      document.getElementById("createNewGiftBtn").classList.add("hidden");
       starsCollected = 0;
       document.getElementById("starScore").textContent = "0";
       spawnStar();
@@ -1351,6 +1399,7 @@
     function revealCard() {
       document.getElementById("stepGame").classList.add("hidden");
       document.getElementById("stepReveal").classList.remove("hidden");
+      document.getElementById("createNewGiftBtn").classList.remove("hidden");
       document.getElementById("cardOccasion").textContent = currentGiftData.o;
       document.getElementById("cardTo").textContent = `प्रिय ${currentGiftData.t},`;
       document.getElementById("cardWish").textContent = currentGiftData.w;
@@ -1404,6 +1453,34 @@
       else if (route.present) showBrokenView();
     }
 
+    window.addEventListener("popstate", () => {
+      if (ignoringPopstate) {
+        ignoringPopstate = false;
+        return;
+      }
+
+      if (isPreviewMode && isGiftViewActive()) {
+        backToEdit();
+        return;
+      }
+
+      const now = Date.now();
+      const doubleBackWindowMs = 2000;
+
+      if (now - lastBackPressTime <= doubleBackWindowMs) {
+        lastBackPressTime = 0;
+        guardStatePushed = false;
+        ignoringPopstate = true;
+        history.back();
+        return;
+      }
+
+      lastBackPressTime = now;
+      guardStatePushed = false;
+      pushBackGuardState(isGiftViewActive() ? "gift-guard" : "create-guard");
+      showToast("Press back again to exit");
+    });
+
     window.addEventListener("DOMContentLoaded", async () => {
       const starLink = document.querySelector(".github-star-link");
       if (starLink) starLink.href = GITHUB_REPO_URL;
@@ -1417,6 +1494,7 @@
         document.getElementById(id).addEventListener("change", pushHistory);
       });
       handleUrlRoute();
+      pushBackGuardState(isGiftViewActive() ? "gift-guard" : "create-guard");
 
       if (!(await isAlreadyInstalled())) {
         openInstallPopup();
