@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gk Dev Kumar Multipurpose" />
   <title>Digital Gift Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Noto Sans Devanagari', sans-serif;
       min-height: 100vh;
@@ -39,11 +51,6 @@
       stroke-linejoin: round;
       flex-shrink: 0;
     }
-
-    .sq-card { border-radius: 30px; corner-shape: squircle; }
-    .sq-panel { border-radius: 22px; corner-shape: squircle; }
-    .sq-btn { border-radius: 16px; corner-shape: squircle; }
-    .sq-input { border-radius: 15px; corner-shape: squircle; }
 
     .glass-raised {
       position: relative;
@@ -355,7 +362,7 @@
       border-radius: 18px;
       corner-shape: squircle;
       padding: 10px 13px;
-      margin: 12px 0;
+      margin: 0 0 14px;
       gap: 10px;
       box-shadow: 0 10px 24px rgba(2, 6, 23, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
     }
@@ -394,10 +401,10 @@
     .gift-box-wrap::before {
       content: "";
       position: absolute;
-      width: 124px;
-      height: 124px;
+      width: 126px;
+      height: 126px;
       border-radius: 999px;
-      background: radial-gradient(circle, rgba(125, 211, 252, 0.36), rgba(37, 99, 235, 0.08) 65%, transparent 75%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.14) 65%, transparent 75%);
       filter: blur(8px);
       pointer-events: none;
     }
@@ -410,9 +417,9 @@
       z-index: 2;
       width: 96px;
       height: 96px;
-      color: #f0f9ff;
-      stroke-width: 1.75;
-      filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.65));
+      color: #bae6fd;
+      stroke-width: 1.85;
+      filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.55));
     }
 
     .game-arena {
@@ -477,18 +484,118 @@
     .card-wish { font-size: 15.5px; line-height: 1.7; color: #f0f9ff; white-space: pre-wrap; margin-bottom: 18px; word-break: break-word; }
     .card-from { font-size: 13px; color: #bae6fd; border-top: 1px solid rgba(224, 242, 254, 0.3); padding-top: 10px; word-break: break-word; }
     .card-from strong { color: #ffffff; }
+
+    /* Glassy Install Popup */
+    .install-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 300;
+    }
+    .install-modal {
+      width: 100%;
+      max-width: 370px;
+      padding: 24px 20px;
+      border-radius: 28px;
+      corner-shape: squircle;
+      border: 1px solid rgba(224, 242, 254, 0.52);
+      text-align: center;
+    }
+    .install-logo-box {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      corner-shape: squircle;
+      border: 1px solid rgba(224, 242, 254, 0.62);
+      background: radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.34), rgba(56, 189, 248, 0.25) 55%, rgba(15, 23, 42, 0.85) 100%);
+      box-shadow: 0 14px 30px rgba(2, 6, 23, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      gap: 4px;
+    }
+    .install-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .install-logo-text {
+      font-size: 9px;
+      font-weight: 700;
+      color: #e0f2fe;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .install-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .install-desc {
+      font-size: 12.5px;
+      color: #bae6fd;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .install-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
   <canvas id="confetti"></canvas>
   <div id="toast" class="toast"></div>
 
+  <!-- Glassy Install Popup -->
+  <div id="installBackdrop" class="install-backdrop hidden" onclick="onInstallBackdropClick(event)">
+    <div class="install-modal glass-raised" onclick="event.stopPropagation()">
+      <div class="install-logo-box" aria-label="Gk Dev Kumar Multipurpose">
+        <img class="install-logo-img" src="./icon.png" alt="Gk Dev Kumar Multipurpose logo" onerror="this.style.display='none'" />
+        <div class="install-logo-text">Gk Dev Kumar Multipurpose</div>
+      </div>
+      <div class="install-title">Install App</div>
+      <p class="install-desc" id="installDesc">
+        Install this app from your browser to use it offline anytime with occasion music.
+      </p>
+      <div class="install-actions">
+        <button type="button" class="btn btn-secondary" onclick="dismissInstallPopup(true)">Cancel</button>
+        <button type="button" class="btn btn-primary" style="margin-top:0;" id="installConfirmBtn" onclick="triggerInstallApp()">Install</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container glass-raised" id="mainContainer">
-    <!-- CREATE VIEW (Creator-only GitHub Star link lives here) -->
+    <!-- SHARED MUSIC BAR -->
+    <div class="music-bar" id="sharedMusicBar">
+      <div class="music-info">
+        <div class="music-title" id="musicTitle">Year-End Reflection (10 Min)</div>
+        <div class="music-time" id="musicTime">00:00 / 10:00</div>
+      </div>
+      <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">
+        <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        Play
+      </button>
+    </div>
+
+    <!-- CREATE VIEW -->
     <div id="createView">
       <div class="badge">
         <svg class="sf-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        Link-Based • Zero Database
+        Link-Based • Offline Ready
       </div>
       <h1>Digital Gift Studio</h1>
       <p class="subtitle">Create an interactive greeting gift with 10-minute occasion music. All data stays inside the URL.</p>
@@ -515,7 +622,12 @@
           Occasion & Music
         </label>
         <div class="occasion-grid" id="occasionGrid">
-          <button type="button" class="occasion-card active" data-occ="newyear" onclick="selectOccasionCard('newyear')">
+          <button type="button" class="occasion-card active" data-occ="endyear" onclick="selectOccasionCard('endyear')">
+            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="occasion-card-title" id="occTitleEndyear">Year End</span>
+            <span class="occasion-card-sub">10 Min</span>
+          </button>
+          <button type="button" class="occasion-card" data-occ="newyear" onclick="selectOccasionCard('newyear')">
             <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
             <span class="occasion-card-title" id="occTitleNewyear">New Year</span>
             <span class="occasion-card-sub">10 Min</span>
@@ -525,16 +637,11 @@
             <span class="occasion-card-title" id="occTitleChristmas">Christmas</span>
             <span class="occasion-card-sub">10 Min</span>
           </button>
-          <button type="button" class="occasion-card" data-occ="endyear" onclick="selectOccasionCard('endyear')">
-            <svg class="sf-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <span class="occasion-card-title" id="occTitleEndyear">Year End</span>
-            <span class="occasion-card-sub">10 Min</span>
-          </button>
         </div>
         <select id="occasion" class="sr-select" onchange="onOccasionChange()">
+          <option value="endyear">Happy End of the Year (10 Min)</option>
           <option value="newyear">Happy New Year (10 Min)</option>
           <option value="christmas">Happy Christmas (10 Min)</option>
-          <option value="endyear">Happy End of the Year (10 Min)</option>
         </select>
       </div>
 
@@ -605,25 +712,14 @@
       <p class="gift-ai-note">AI-generated greeting page.</p>
     </div>
 
-    <!-- SHARED GLASSY GIFT VIEW (No GitHub Star link here) -->
+    <!-- SHARED GLASSY GIFT VIEW -->
     <div id="giftView" class="hidden gift-stage gift-view-glass">
       <div id="previewBanner" class="preview-banner hidden">
         <span><strong>Preview Mode</strong> — Same as recipient view</span>
         <button onclick="backToEdit()">Edit</button>
       </div>
 
-      <div class="music-bar">
-        <div class="music-info">
-          <div class="music-title" id="musicTitle">Occasion Audio</div>
-          <div class="music-time" id="musicTime">00:00 / 10:00</div>
-        </div>
-        <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">
-          <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          Play
-        </button>
-      </div>
-
-      <!-- Step 1: Gift Box -->
+      <!-- Step 1: Blue Gift Box Icon -->
       <div id="stepBox">
         <div class="badge" id="boxOccasionBadge">Special Gift</div>
         <h1 id="boxHeadline" style="font-family: 'Noto Sans Devanagari', sans-serif; word-break: break-word;">आपके लिए एक उपहार!</h1>
@@ -632,30 +728,26 @@
           <svg class="gift-sf" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <defs>
               <linearGradient id="giftFillGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
-                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.46"/>
-                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.54"/>
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.92"/>
+                <stop offset="55%" stop-color="#2563eb" stop-opacity="0.86"/>
+                <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.92"/>
               </linearGradient>
               <linearGradient id="ribbonFillGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.62"/>
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.98"/>
+                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.88"/>
               </linearGradient>
             </defs>
-            <!-- Filled Ribbon Bow -->
             <path d="M32 18.5C28.2 10.6 15.8 8.4 13.6 14.2C11.7 19.2 21.8 21.4 32 18.5Z" fill="url(#ribbonFillGrad)"/>
             <path d="M32 18.5C35.8 10.6 48.2 8.4 50.4 14.2C52.3 19.2 42.2 21.4 32 18.5Z" fill="url(#ribbonFillGrad)"/>
             <path d="M32 18.5L23.5 23.2" stroke-width="2.2"/>
             <path d="M32 18.5L40.5 23.2" stroke-width="2.2"/>
-            <!-- Filled Center Knot (no empty circle) -->
             <rect x="27.6" y="14.8" width="8.8" height="7.2" rx="2.6" fill="#e0f2fe"/>
-            <circle cx="32" cy="18.4" r="2.2" fill="#0284c7" stroke="none"/>
-            <!-- Filled Lid & Body -->
+            <circle cx="32" cy="18.4" r="2.2" fill="#38bdf8" stroke="none"/>
             <rect x="10" y="23.2" width="44" height="8.6" rx="3" fill="url(#giftFillGrad)"/>
             <rect x="13" y="31.8" width="38" height="23.2" rx="3.5" fill="url(#giftFillGrad)"/>
-            <!-- Ribbon Stripes -->
             <rect x="29.4" y="23.2" width="5.2" height="31.8" fill="url(#ribbonFillGrad)" stroke="none"/>
             <line x1="32" y1="23.2" x2="32" y2="55" stroke-width="2.2"/>
-            <line x1="13" y1="36.2" x2="51" y2="36.2" stroke-width="1.8" opacity="0.8"/>
+            <line x1="13" y1="36.2" x2="51" y2="36.2" stroke-width="1.8" opacity="0.85"/>
           </svg>
         </div>
         <button class="btn btn-primary" onclick="startStarGame()">Unwrap Gift</button>
@@ -694,6 +786,91 @@
     const MAX_WISH_LEN = 450;
     const SAFE_URL_LEN_WARN = 1200;
 
+    let deferredInstallPrompt = null;
+
+    function isIOSDevice() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent);
+    }
+
+    function isStandaloneApp() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    async function isAlreadyInstalled() {
+      if (isStandaloneApp()) return true;
+      if (typeof navigator.getInstalledRelatedApps === "function") {
+        try {
+          const apps = await navigator.getInstalledRelatedApps();
+          if (Array.isArray(apps) && apps.length > 0) return true;
+        } catch {}
+      }
+      return false;
+    }
+
+    function openInstallPopup() {
+      if (isStandaloneApp()) return;
+      const backdrop = document.getElementById("installBackdrop");
+      const desc = document.getElementById("installDesc");
+      const btn = document.getElementById("installConfirmBtn");
+
+      if (deferredInstallPrompt) {
+        desc.textContent = "Tap Install to add Gk Dev Kumar Multipurpose for offline use.";
+        btn.textContent = "Install";
+      } else if (isIOSDevice()) {
+        desc.textContent = "On iPhone/iPad: tap Share (↑) → Add to Home Screen to install offline.";
+        btn.textContent = "Got it";
+      } else {
+        desc.textContent = "Open browser menu (⋮) → Install app / Add to Home Screen for offline use.";
+        btn.textContent = "Got it";
+      }
+      backdrop.classList.remove("hidden");
+    }
+
+    function dismissInstallPopup(startSongOnDismiss = true) {
+      document.getElementById("installBackdrop").classList.add("hidden");
+      if (startSongOnDismiss && !userPausedMusic && !isPlaying) {
+        startOccasionMusic(activeMusicKey, true);
+      }
+    }
+
+    function onInstallBackdropClick(event) {
+      if (event.target === event.currentTarget) {
+        dismissInstallPopup(true);
+      }
+    }
+
+    async function triggerInstallApp() {
+      if (!deferredInstallPrompt) {
+        dismissInstallPopup(true);
+        showToast(isIOSDevice() ? "Share (↑) → Add to Home Screen" : "Menu (⋮) → Install app");
+        return;
+      }
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      dismissInstallPopup(false);
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        showToast("App installed for offline use");
+      }
+      if (!userPausedMusic && !isPlaying) {
+        startOccasionMusic(activeMusicKey, true);
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", async (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (await isAlreadyInstalled()) return;
+      openInstallPopup();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      dismissInstallPopup(false);
+      showToast("Installed");
+    });
+
     function safeSlice(val, limit, fallback) {
       const s = String(val ?? "").trim();
       return s ? s.slice(0, limit) : fallback;
@@ -703,18 +880,25 @@
       const now = new Date();
       const year = now.getFullYear();
       const month = now.getMonth() + 1;
-      const day = now.getDate();
       const currentYear = year;
       const newYear = month === 12 ? year + 1 : year;
-      let autoKey = "newyear";
-      if (month === 12 && day === 25) autoKey = "christmas";
-      else if (month === 12 && day >= 26) autoKey = "endyear";
-      return { currentYear, newYear, autoKey };
+      return { currentYear, newYear, autoKey: "endyear" };
     }
 
     function buildOccasions() {
       const { currentYear, newYear } = getSeasonalYears();
       return {
+        endyear: {
+          label: `वर्ष ${currentYear} की सुखद विदाई`,
+          optionText: `Happy End of the Year ${currentYear} (10 Min)`,
+          shortTitle: `Year End ${currentYear}`,
+          songName: `Year-End ${currentYear} Reflection (10 Min)`,
+          defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
+          tempoMs: 650,
+          scale: [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33],
+          chords: [[174.61, 220.00, 261.63], [146.83, 174.61, 220.00], [130.81, 164.81, 196.00], [220.00, 261.63, 329.63]],
+          wave: "sine"
+        },
         newyear: {
           label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ`,
           optionText: `Happy New Year ${newYear} (10 Min)`,
@@ -736,17 +920,6 @@
           scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
           chords: [[196.00, 246.94, 293.66], [130.81, 164.81, 196.00], [146.83, 185.00, 220.00], [164.81, 196.00, 246.94]],
           wave: "sine"
-        },
-        endyear: {
-          label: `वर्ष ${currentYear} की सुखद विदाई`,
-          optionText: `Happy End of the Year ${currentYear} (10 Min)`,
-          shortTitle: `Year End ${currentYear}`,
-          songName: `Year-End ${currentYear} Reflection (10 Min)`,
-          defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
-          tempoMs: 650,
-          scale: [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33],
-          chords: [[174.61, 220.00, 261.63], [146.83, 174.61, 220.00], [130.81, 164.81, 196.00], [220.00, 261.63, 329.63]],
-          wave: "sine"
         }
       };
     }
@@ -755,9 +928,9 @@
 
     function syncOccasionCards() {
       const key = document.getElementById("occasion").value;
+      document.getElementById("occTitleEndyear").textContent = OCCASIONS.endyear.shortTitle;
       document.getElementById("occTitleNewyear").textContent = OCCASIONS.newyear.shortTitle;
       document.getElementById("occTitleChristmas").textContent = OCCASIONS.christmas.shortTitle;
-      document.getElementById("occTitleEndyear").textContent = OCCASIONS.endyear.shortTitle;
       document.querySelectorAll(".occasion-card").forEach(card => {
         card.classList.toggle("active", card.dataset.occ === key);
       });
@@ -771,6 +944,7 @@
 
     let generatedUrl = "";
     let currentGiftData = null;
+    let activeMusicKey = "endyear";
     let starsCollected = 0;
 
     const historyStack = [];
@@ -807,6 +981,7 @@
       document.getElementById("wishText").value = prev.wish;
       document.getElementById("undoBtn").disabled = historyStack.length <= 1;
       isRestoring = false;
+      syncMusicTrack(prev.occ, false);
       showToast("Last change undone");
     }
 
@@ -817,6 +992,7 @@
       if (!wishEl.value.trim() || Object.values(OCCASIONS).some(o => o.defaultWish === wishEl.value.trim())) {
         wishEl.value = OCCASIONS[key].defaultWish;
       }
+      syncMusicTrack(key, true);
       pushHistory();
     }
 
@@ -830,6 +1006,8 @@
     const TOTAL_SECONDS = 600;
     let audioCtx = null;
     let isPlaying = false;
+    let userPausedMusic = false;
+    let firstTapStarted = false;
     let elapsedSec = 0;
     let noteTimer = null;
     let clockTimer = null;
@@ -864,8 +1042,32 @@
         : `<svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>Play`;
     }
 
-    function startOccasionMusic() {
-      const key = (currentGiftData && OCCASIONS[currentGiftData.k]) ? currentGiftData.k : "newyear";
+    function formatClock(sec) {
+      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
+      const secs = String(sec % 60).padStart(2, "0");
+      return `${mins}:${secs} / 10:00`;
+    }
+
+    function syncMusicTrack(key, restartIfPlaying = false) {
+      const safeKey = OCCASIONS[key] ? key : "endyear";
+      const wasPlaying = isPlaying;
+      activeMusicKey = safeKey;
+      document.getElementById("musicTitle").textContent = OCCASIONS[safeKey].songName;
+      document.getElementById("musicTime").textContent = formatClock(elapsedSec);
+      if (wasPlaying && restartIfPlaying && !userPausedMusic) {
+        stopMusic(true);
+        startOccasionMusic(safeKey, true);
+      }
+    }
+
+    function startOccasionMusic(overrideKey, isAuto = false) {
+      if (isAuto && userPausedMusic) return;
+      const key = OCCASIONS[overrideKey]
+        ? overrideKey
+        : (currentGiftData && OCCASIONS[currentGiftData.k])
+          ? currentGiftData.k
+          : activeMusicKey;
+      activeMusicKey = key;
       const cfg = OCCASIONS[key];
 
       if (!audioCtx) {
@@ -875,21 +1077,24 @@
       if (audioCtx.state === "suspended") audioCtx.resume();
       if (isPlaying) return;
 
+      userPausedMusic = false;
+      firstTapStarted = true;
       isPlaying = true;
       setMusicButtonUI(true);
       document.getElementById("musicTitle").textContent = cfg.songName;
 
       noteTimer = setInterval(() => {
         if (!isPlaying || elapsedSec >= TOTAL_SECONDS) {
-          stopMusic();
+          stopMusic(true);
           return;
         }
-        const melodyFreq = evolveFreq(cfg.scale, stepIndex, key);
-        playNote(melodyFreq, cfg.tempoMs / 1000 * 1.4, key === "christmas" ? 0.14 : 0.11, cfg.wave);
-        if (stepIndex % 3 === 0) playNote(evolveFreq(cfg.scale, stepIndex + 5, key) * 1.5, 0.9, 0.05, "sine");
+        const activeCfg = OCCASIONS[activeMusicKey] || cfg;
+        const melodyFreq = evolveFreq(activeCfg.scale, stepIndex, activeMusicKey);
+        playNote(melodyFreq, activeCfg.tempoMs / 1000 * 1.4, activeMusicKey === "christmas" ? 0.14 : 0.11, activeCfg.wave);
+        if (stepIndex % 3 === 0) playNote(evolveFreq(activeCfg.scale, stepIndex + 5, activeMusicKey) * 1.5, 0.9, 0.05, "sine");
         if (stepIndex % 8 === 0) {
-          const chordIdx = (Math.floor(stepIndex / 8) + Math.floor(stepIndex / 64)) % cfg.chords.length;
-          cfg.chords[chordIdx].forEach(cFreq => playNote(cFreq, 3.2, 0.045, "sine"));
+          const chordIdx = (Math.floor(stepIndex / 8) + Math.floor(stepIndex / 64)) % activeCfg.chords.length;
+          activeCfg.chords[chordIdx].forEach(cFreq => playNote(cFreq, 3.2, 0.045, "sine"));
         }
         stepIndex++;
       }, cfg.tempoMs);
@@ -897,23 +1102,32 @@
       clockTimer = setInterval(() => {
         if (!isPlaying) return;
         elapsedSec++;
-        const mins = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
-        const secs = String(elapsedSec % 60).padStart(2, "0");
-        document.getElementById("musicTime").textContent = `${mins}:${secs} / 10:00`;
-        if (elapsedSec >= TOTAL_SECONDS) stopMusic();
+        document.getElementById("musicTime").textContent = formatClock(elapsedSec);
+        if (elapsedSec >= TOTAL_SECONDS) stopMusic(true);
       }, 1000);
     }
 
-    function stopMusic() {
+    function stopMusic(keepPauseFlag = false) {
       isPlaying = false;
       clearInterval(noteTimer);
       clearInterval(clockTimer);
       setMusicButtonUI(false);
+      if (!keepPauseFlag) userPausedMusic = true;
     }
 
     function toggleMusic() {
-      if (isPlaying) stopMusic();
-      else startOccasionMusic();
+      if (isPlaying) {
+        stopMusic(false);
+      } else {
+        userPausedMusic = false;
+        startOccasionMusic(activeMusicKey, false);
+      }
+    }
+
+    function tryAutoStartOnFirstTap(event) {
+      if (firstTapStarted || userPausedMusic || isPlaying) return;
+      if (event && event.target && (event.target.closest("#musicToggleBtn") || event.target.closest("#installBackdrop"))) return;
+      startOccasionMusic(activeMusicKey, true);
     }
 
     function readFormData() {
@@ -930,7 +1144,7 @@
       const compact = {
         f: safeSlice(obj.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
         t: safeSlice(obj.t, MAX_NAME_LEN, "प्रिय मित्र"),
-        k: OCCASIONS[obj.k] ? obj.k : "newyear"
+        k: OCCASIONS[obj.k] ? obj.k : "endyear"
       };
       if (obj.d) compact.d = 1;
       else compact.w = safeSlice(obj.w, MAX_WISH_LEN, OCCASIONS[compact.k].defaultWish);
@@ -949,7 +1163,7 @@
         const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
         const parsed = JSON.parse(new TextDecoder().decode(bytes));
         if (!parsed || typeof parsed !== "object") return null;
-        const key = OCCASIONS[parsed.k] ? parsed.k : "newyear";
+        const key = OCCASIONS[parsed.k] ? parsed.k : "endyear";
         return {
           f: safeSlice(parsed.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
           t: safeSlice(parsed.t, MAX_NAME_LEN, "प्रिय मित्र"),
@@ -978,6 +1192,10 @@
       return baseUrl + "#gift=" + encodeGift(data);
     }
 
+    function buildShareMessage(data, url) {
+      return `${url}\n\nनमस्ते *${data.t}*, *${data.f}* ने आपके लिए *${data.o}* का एक विशेष डिजिटल उपहार भेजा है।`;
+    }
+
     function generateGift() {
       currentGiftData = readFormData();
       generatedUrl = buildGiftUrl(currentGiftData);
@@ -986,20 +1204,31 @@
       showToast(generatedUrl.length > SAFE_URL_LEN_WARN ? "Warning: Link is long." : "Compact link generated");
     }
 
-    function copyLink() {
-      const url = generatedUrl || buildGiftUrl(readFormData());
-      generatedUrl = url;
+    function copyTextToClipboard(text, toastMsg) {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(() => showToast("Link copied"));
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
       } else {
-        const ta = document.createElement("textarea");
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Link copied");
+        fallbackCopy(text, toastMsg);
       }
+    }
+
+    function fallbackCopy(text, toastMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    }
+
+    function copyLink() {
+      const data = readFormData();
+      const url = generatedUrl || buildGiftUrl(data);
+      generatedUrl = url;
+      currentGiftData = data;
+      const msg = buildShareMessage(data, url);
+      copyTextToClipboard(msg, "Message & link copied");
     }
 
     function shareWhatsApp() {
@@ -1007,14 +1236,13 @@
       const url = buildGiftUrl(data);
       generatedUrl = url;
       currentGiftData = data;
-      const msg = `${url}\n\nनमस्ते *${data.t}*, *${data.f}* ने आपके लिए *${data.o}* का एक विशेष डिजिटल उपहार भेजा है।`;
+      const msg = buildShareMessage(data, url);
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
     }
 
     function previewFromForm() { showGiftView(readFormData(), true); }
 
     function backToEdit() {
-      stopMusic();
       if (window.location.hash || window.location.search.includes("gift=")) {
         history.replaceState(null, "", window.location.pathname);
       }
@@ -1023,21 +1251,19 @@
       document.getElementById("brokenView").classList.add("hidden");
       document.getElementById("createView").classList.remove("hidden");
       document.getElementById("previewBanner").classList.add("hidden");
+      syncMusicTrack(document.getElementById("occasion").value, false);
     }
 
     function showBrokenView() {
-      stopMusic();
       document.getElementById("mainContainer").classList.remove("gift-mode");
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("giftView").classList.add("hidden");
       document.getElementById("brokenView").classList.remove("hidden");
+      syncMusicTrack("endyear", false);
     }
 
     function showGiftView(data, isPreview = false) {
-      stopMusic();
-      elapsedSec = 0;
-      stepIndex = 0;
-      const key = OCCASIONS[data.k] ? data.k : "newyear";
+      const key = OCCASIONS[data.k] ? data.k : "endyear";
       const occasionLabel = OCCASIONS[key].label;
       currentGiftData = {
         f: safeSlice(data.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
@@ -1047,8 +1273,7 @@
         w: safeSlice(data.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
       };
 
-      document.getElementById("musicTitle").textContent = OCCASIONS[key].songName;
-      document.getElementById("musicTime").textContent = "00:00 / 10:00";
+      syncMusicTrack(key, isPlaying);
 
       document.getElementById("mainContainer").classList.add("gift-mode");
       document.getElementById("createView").classList.add("hidden");
@@ -1065,7 +1290,7 @@
     }
 
     function startStarGame() {
-      startOccasionMusic();
+      startOccasionMusic(currentGiftData ? currentGiftData.k : activeMusicKey, true);
       document.getElementById("stepBox").classList.add("hidden");
       document.getElementById("stepGame").classList.remove("hidden");
       starsCollected = 0;
@@ -1146,20 +1371,32 @@
       else if (route.present) showBrokenView();
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("DOMContentLoaded", async () => {
       const starLink = document.querySelector(".github-star-link");
       if (starLink) starLink.href = GITHUB_REPO_URL;
       const { autoKey } = getSeasonalYears();
       document.getElementById("occasion").value = autoKey;
       syncOccasionCards();
+      syncMusicTrack(autoKey, false);
       document.getElementById("wishText").value = OCCASIONS[autoKey].defaultWish;
       pushHistory();
       ["fromName", "toName", "wishText"].forEach(id => {
         document.getElementById(id).addEventListener("change", pushHistory);
       });
       handleUrlRoute();
+
+      if (!(await isAlreadyInstalled())) {
+        openInstallPopup();
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
     });
     window.addEventListener("hashchange", handleUrlRoute);
+    document.addEventListener("pointerdown", tryAutoStartOnFirstTap, { passive: true });
+    document.addEventListener("touchstart", tryAutoStartOnFirstTap, { passive: true });
+    document.addEventListener("click", tryAutoStartOnFirstTap, { passive: true });
   </script>
 </body>
 </html>
