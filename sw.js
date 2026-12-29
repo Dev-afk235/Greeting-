@@ -1,4 +1,4 @@
-const CACHE_NAME = "gk-dev-gift-studio-v6";
+const CACHE_NAME = "gk-dev-gift-studio-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
