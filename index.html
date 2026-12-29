@@ -1261,6 +1261,14 @@
       return baseUrl + "#gift=" + encodeGift(data);
     }
 
+    function buildShareMessage(data, url) {
+      if (data && data.k === "other") {
+        return url;
+      }
+      const greetingLabel = (data && data.o) ? data.o : "शुभकामनाएँ";
+      return `नमस्ते ${data.t}, आपके लिए ${greetingLabel} का उपहार है: ${url}`;
+    }
+
     function generateGift() {
       currentGiftData = readFormData();
       generatedUrl = buildGiftUrl(currentGiftData);
@@ -1292,7 +1300,7 @@
       const url = generatedUrl || buildGiftUrl(data);
       generatedUrl = url;
       currentGiftData = data;
-      copyTextToClipboard(url, "Link copied");
+      copyTextToClipboard(buildShareMessage(data, url), "Link copied");
     }
 
     function shareWhatsApp() {
@@ -1300,7 +1308,7 @@
       const url = buildGiftUrl(data);
       generatedUrl = url;
       currentGiftData = data;
-      window.open("https://wa.me/?text=" + encodeURIComponent(url), "_blank");
+      window.open("https://wa.me/?text=" + encodeURIComponent(buildShareMessage(data, url)), "_blank");
     }
 
     function previewFromForm() {
