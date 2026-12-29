@@ -1265,8 +1265,10 @@
       if (data && data.k === "other") {
         return url;
       }
-      const greetingLabel = (data && data.o) ? data.o : "शुभकामनाएँ";
-      return `नमस्ते ${data.t}, आपके लिए ${greetingLabel} का उपहार है: ${url}`;
+      const sender = (data && data.f) ? data.f : "आपके शुभचिंतक";
+      const recipient = (data && data.t) ? data.t : "प्रिय मित्र";
+      const occasionText = (data && data.o) ? data.o : "शुभकामनाएँ";
+      return `${url}\n\nनमस्ते *${recipient}*, *${sender}* ने आपके लिए *${occasionText}* का एक विशेष डिजिटल उपहार भेजा है।`;
     }
 
     function generateGift() {
