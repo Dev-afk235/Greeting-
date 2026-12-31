@@ -186,10 +186,39 @@
     }
     textarea { resize: none; min-height: 92px; max-height: 160px; line-height: 1.55; }
 
+    /* Quick preset options under custom occasion input */
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(186, 230, 253, 0.38);
+      border-top-color: rgba(240, 249, 255, 0.52);
+      border-bottom-color: rgba(224, 242, 254, 0.64);
+      background: linear-gradient(180deg, rgba(224, 242, 254, 0.20) 0%, rgba(15, 23, 42, 0.48) 72%, rgba(186, 230, 253, 0.26) 100%);
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(2, 6, 23, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 6px rgba(186, 230, 253, 0.28);
+      transition: transform 0.12s, border-color 0.2s, background 0.2s;
+    }
+    .preset-chip:active { transform: scale(0.96); }
+    .preset-chip.active {
+      background: linear-gradient(180deg, rgba(186, 230, 253, 0.34) 0%, rgba(37, 99, 235, 0.52) 64%, rgba(224, 242, 254, 0.38) 100%);
+      border-color: rgba(240, 249, 255, 0.80);
+      color: #ffffff;
+    }
+
     .sr-select { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
-    .occasion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .occasion-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .occasion-card {
-      padding: 12px 8px;
+      padding: 12px 9px;
       border-radius: 18px;
       corner-shape: squircle;
       border: 1px solid rgba(186, 230, 253, 0.38);
@@ -216,8 +245,8 @@
       color: #ffffff;
       box-shadow: 0 12px 26px rgba(2, 6, 23, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.44), inset 0 -3px 12px rgba(224, 242, 254, 0.44);
     }
-    .occasion-card-title { font-size: 11.5px; font-weight: 600; line-height: 1.25; }
-    .occasion-card-sub { font-size: 10px; color: #93c5fd; }
+    .occasion-card-title { font-size: 12px; font-weight: 600; line-height: 1.25; }
+    .occasion-card-sub { font-size: 10.5px; color: #93c5fd; }
     .occasion-card.active .occasion-card-sub { color: #e0f2fe; }
 
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
@@ -359,6 +388,10 @@
       margin-top: 12px;
       text-align: center;
       line-height: 1.5;
+    }
+    .note-danger {
+      color: #fca5a5;
+      font-weight: 600;
     }
     .github-star-wrap {
       margin-top: 14px;
@@ -671,6 +704,21 @@
         <input id="toName" type="text" placeholder="Recipient's name" maxlength="35" />
       </div>
 
+      <div class="form-group hidden" id="customOccasionGroup">
+        <label for="customOccasion">
+          <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Occasion (Custom • max 50 chars)
+        </label>
+        <input id="customOccasion" type="text" placeholder="Write occasion name (e.g. Birthday, Anniversary)" maxlength="50" oninput="syncPresetChips()" />
+        <div class="preset-chips" id="presetChips">
+          <button type="button" class="preset-chip" onclick="applyOccasionPreset('जन्मदिन की हार्दिक शुभकामनाएँ', 'जन्मदिन मुबारक हो! आपके जीवन में ढेर सारी खुशियाँ, अच्छा स्वास्थ्य और सफलता आए।')">Birthday</button>
+          <button type="button" class="preset-chip" onclick="applyOccasionPreset('शादी की सालगिरह की शुभकामनाएँ', 'शादी की सालगिरह की ढेरों बधाई! आपका रिश्ता हमेशा प्यार और खुशियों से भरा रहे।')">Anniversary</button>
+          <button type="button" class="preset-chip" onclick="applyOccasionPreset('नवविवाहित जोड़े को शुभकामनाएँ', 'विवाह के इस पावन बंधन पर आप दोनों को हार्दिक बधाई और मंगलमय जीवन की शुभकामनाएँ!')">Wedding</button>
+          <button type="button" class="preset-chip" onclick="applyOccasionPreset('सफलता एवं उज्ज्वल भविष्य की शुभकामनाएँ', 'आपकी इस शानदार उपलब्धि पर हार्दिक बधाई! आगे भी ऐसे ही चमकते रहें।')">Success</button>
+          <button type="button" class="preset-chip" onclick="applyOccasionPreset('स्नेहपूर्ण विदाई शुभकामनाएँ', 'साथ बिताए हर पल के लिए धन्यवाद। आपके नए सफ़र के लिए ढेर सारी शुभकामनाएँ!')">Farewell</button>
+        </div>
+      </div>
+
       <div class="form-group">
         <label>
           <svg class="sf-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -692,11 +740,17 @@
             <span class="occasion-card-title" id="occTitleChristmas">Christmas</span>
             <span class="occasion-card-sub">10 Min</span>
           </button>
+          <button type="button" class="occasion-card" data-occ="other" onclick="selectOccasionCard('other')">
+            <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="occasion-card-title" id="occTitleOther">Other</span>
+            <span class="occasion-card-sub">Classic • 10 Min</span>
+          </button>
         </div>
         <select id="occasion" class="sr-select" onchange="onOccasionChange()">
           <option value="endyear">Happy End of the Year (10 Min)</option>
           <option value="newyear">Happy New Year (10 Min)</option>
           <option value="christmas">Happy Christmas (10 Min)</option>
+          <option value="other">Other (Classic • 10 Min)</option>
         </select>
       </div>
 
@@ -754,6 +808,7 @@
 
       <p class="note">
         AI-generated code (no manual coding/review by uploader). No server storage; default wishes stay out of the URL to keep links short.<br>
+        <span class="note-danger">Occasion Scope: Strictly for happy and celebratory occasions only — not for condolence, death, bereavement, or distressing events (केवल ख़ुशी/उत्सव के अवसरों के लिए; शोक या मृत्यु के समय उपयोग न करें).</span><br>
         Legal Disclaimer: Provided "as is" without warranty; use at your own risk. Uploader/AI are not liable for misuse, disputes, or data loss.
       </p>
     </div>
@@ -841,6 +896,7 @@
   <script>
     const GITHUB_REPO_URL = "https://github.com/Dev-afk235/Greeting-";
     const MAX_NAME_LEN = 35;
+    const MAX_OCC_LEN = 50;
     const MAX_WISH_LEN = 450;
     const SAFE_URL_LEN_WARN = 1200;
 
@@ -965,6 +1021,7 @@
       return {
         endyear: {
           label: `वर्ष ${currentYear} की सुखद विदाई`,
+          optionText: `Happy End of the Year ${currentYear} (10 Min)`,
           shortTitle: `Year End ${currentYear}`,
           songName: `Year-End ${currentYear} Reflection (10 Min)`,
           defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
@@ -975,6 +1032,7 @@
         },
         newyear: {
           label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ`,
+          optionText: `Happy New Year ${newYear} (10 Min)`,
           shortTitle: `New Year ${newYear}`,
           songName: `New Year ${newYear} Theme (10 Min)`,
           defaultWish: `नया साल ${newYear} आपके और आपके परिवार के जीवन में सुख, शांति, उत्तम स्वास्थ्य और अपार सफलता लेकर आए। आपको नव वर्ष की हार्दिक शुभकामनाएँ!`,
@@ -985,6 +1043,7 @@
         },
         christmas: {
           label: `क्रिसमस ${currentYear} की हार्दिक शुभकामनाएँ`,
+          optionText: `Happy Christmas ${currentYear} (10 Min)`,
           shortTitle: `Christmas ${currentYear}`,
           songName: `Christmas ${currentYear} Bells (10 Min)`,
           defaultWish: `क्रिसमस ${currentYear} का यह पावन अवसर आपके जीवन में ढेर सारी खुशियाँ, प्रेम और नई उम्मीदें लेकर आए। आपको और आपके परिवार को मैरी क्रिसमस!`,
@@ -992,17 +1051,50 @@
           scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
           chords: [[196.00, 246.94, 293.66], [130.81, 164.81, 196.00], [146.83, 185.00, 220.00], [164.81, 196.00, 246.94]],
           wave: "sine"
+        },
+        other: {
+          label: "विशेष शुभकामनाएँ",
+          optionText: "Other (Classic • 10 Min)",
+          shortTitle: "Other",
+          songName: "Classic Melody (10 Min)",
+          defaultWish: "",
+          tempoMs: 560,
+          scale: [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33],
+          chords: [[130.81, 164.81, 196.00], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66], [164.81, 196.00, 246.94]],
+          wave: "sine"
         }
       };
     }
 
     const OCCASIONS = buildOccasions();
 
+    function syncPresetChips() {
+      const val = document.getElementById("customOccasion").value.trim();
+      document.querySelectorAll(".preset-chip").forEach(chip => {
+        const label = chip.getAttribute("onclick")?.match(/'([^']+)'/)?.[1] || "";
+        chip.classList.toggle("active", Boolean(val) && val === label);
+      });
+    }
+
+    function applyOccasionPreset(label, wish) {
+      document.getElementById("customOccasion").value = label;
+      const wishEl = document.getElementById("wishText");
+      if (!wishEl.value.trim() || wishEl.dataset.autoPreset === "1") {
+        wishEl.value = wish;
+        wishEl.dataset.autoPreset = "1";
+      }
+      syncPresetChips();
+      pushHistory();
+    }
+
     function syncOccasionCards() {
       const key = document.getElementById("occasion").value;
       document.getElementById("occTitleEndyear").textContent = OCCASIONS.endyear.shortTitle;
       document.getElementById("occTitleNewyear").textContent = OCCASIONS.newyear.shortTitle;
       document.getElementById("occTitleChristmas").textContent = OCCASIONS.christmas.shortTitle;
+      document.getElementById("occTitleOther").textContent = OCCASIONS.other.shortTitle;
+      document.getElementById("customOccasionGroup").classList.toggle("hidden", key !== "other");
+      syncPresetChips();
       document.querySelectorAll(".occasion-card").forEach(card => {
         card.classList.toggle("active", card.dataset.occ === key);
       });
@@ -1028,6 +1120,7 @@
         from: document.getElementById("fromName").value,
         to: document.getElementById("toName").value,
         occ: document.getElementById("occasion").value,
+        customOcc: document.getElementById("customOccasion").value,
         wish: document.getElementById("wishText").value
       };
     }
@@ -1050,6 +1143,7 @@
       document.getElementById("fromName").value = prev.from;
       document.getElementById("toName").value = prev.to;
       document.getElementById("occasion").value = OCCASIONS[prev.occ] ? prev.occ : "endyear";
+      document.getElementById("customOccasion").value = prev.customOcc || "";
       syncOccasionCards();
       document.getElementById("wishText").value = prev.wish;
       document.getElementById("undoBtn").disabled = historyStack.length <= 1;
@@ -1065,8 +1159,11 @@
       document.getElementById("occasion").value = key;
       syncOccasionCards();
       const wishEl = document.getElementById("wishText");
-      if (!wishEl.value.trim() || Object.values(OCCASIONS).some(o => o.defaultWish && o.defaultWish === wishEl.value.trim())) {
+      if (key === "other") {
+        if (wishEl.dataset.autoPreset !== "1") wishEl.value = "";
+      } else if (!wishEl.value.trim() || wishEl.dataset.autoPreset === "1" || Object.values(OCCASIONS).some(o => o.defaultWish && o.defaultWish === wishEl.value.trim())) {
         wishEl.value = OCCASIONS[key].defaultWish;
+        wishEl.dataset.autoPreset = "0";
       }
       syncMusicTrack(key, true);
       pushHistory();
@@ -1212,10 +1309,13 @@
       const key = OCCASIONS[document.getElementById("occasion").value]
         ? document.getElementById("occasion").value
         : "endyear";
+      const customOcc = key === "other"
+        ? safeSlice(document.getElementById("customOccasion").value, MAX_OCC_LEN, OCCASIONS.other.label)
+        : OCCASIONS[key].label;
       const rawWish = safeSlice(document.getElementById("wishText").value, MAX_WISH_LEN, "");
-      const isDefault = !rawWish || Object.values(OCCASIONS).some(o => o.defaultWish && o.defaultWish === rawWish);
+      const isDefault = key !== "other" && (!rawWish || Object.values(OCCASIONS).some(o => o.defaultWish && o.defaultWish === rawWish));
       const wish = isDefault ? OCCASIONS[key].defaultWish : rawWish;
-      return { f: from, t: to, k: key, o: OCCASIONS[key].label, w: wish, d: isDefault ? 1 : 0 };
+      return { f: from, t: to, k: key, o: customOcc, w: wish, d: isDefault ? 1 : 0 };
     }
 
     function encodeGift(obj) {
@@ -1225,6 +1325,9 @@
         t: safeSlice(obj.t, MAX_NAME_LEN, "प्रिय मित्र"),
         k: key
       };
+      if (key === "other" && obj.o) {
+        compact.c = safeSlice(obj.o, MAX_OCC_LEN, OCCASIONS.other.label);
+      }
       if (obj.d) compact.d = 1;
       else compact.w = safeSlice(obj.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish);
       const bytes = new TextEncoder().encode(JSON.stringify(compact));
@@ -1244,11 +1347,14 @@
         if (!parsed || typeof parsed !== "object") return null;
         if (!OCCASIONS[parsed.k]) return null;
         const key = parsed.k;
+        const occLabel = key === "other"
+          ? safeSlice(parsed.c, MAX_OCC_LEN, OCCASIONS.other.label)
+          : OCCASIONS[key].label;
         return {
           f: safeSlice(parsed.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
           t: safeSlice(parsed.t, MAX_NAME_LEN, "प्रिय मित्र"),
           k: key,
-          o: OCCASIONS[key].label,
+          o: occLabel,
           w: parsed.d ? OCCASIONS[key].defaultWish : safeSlice(parsed.w, MAX_WISH_LEN, OCCASIONS[key].defaultWish)
         };
       } catch {
@@ -1273,6 +1379,9 @@
     }
 
     function buildShareMessage(data, url) {
+      if (data && data.k === "other") {
+        return url;
+      }
       const sender = (data && data.f) ? data.f : "आपके शुभचिंतक";
       const recipient = (data && data.t) ? data.t : "प्रिय मित्र";
       const occasionText = (data && data.o) ? data.o : "शुभकामनाएँ";
@@ -1359,7 +1468,9 @@
     function showGiftView(data, isPreview = false) {
       isPreviewMode = Boolean(isPreview);
       const key = OCCASIONS[data.k] ? data.k : "endyear";
-      const occasionLabel = OCCASIONS[key].label;
+      const occasionLabel = key === "other"
+        ? safeSlice(data.o, MAX_OCC_LEN, OCCASIONS.other.label)
+        : OCCASIONS[key].label;
       currentGiftData = {
         f: safeSlice(data.f, MAX_NAME_LEN, "आपके शुभचिंतक"),
         t: safeSlice(data.t, MAX_NAME_LEN, "प्रिय मित्र"),
@@ -1506,8 +1617,12 @@
       syncMusicTrack(autoKey, false);
       document.getElementById("wishText").value = OCCASIONS[autoKey].defaultWish;
       pushHistory();
-      ["fromName", "toName", "wishText"].forEach(id => {
-        document.getElementById(id).addEventListener("change", pushHistory);
+      ["fromName", "toName", "customOccasion", "wishText"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("change", pushHistory);
+        if (id === "wishText") {
+          el.addEventListener("input", () => { el.dataset.autoPreset = "0"; });
+        }
       });
       handleUrlRoute();
       pushBackGuardState(isGiftViewActive() ? "gift-guard" : "create-guard");
