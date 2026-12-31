@@ -443,8 +443,7 @@
       box-shadow: 0 12px 24px rgba(2, 6, 23, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.32), inset 0 -3px 9px rgba(186, 230, 253, 0.30);
     }
     .music-info { text-align: left; }
-    .music-title { font-size: 12px; font-weight: 600; color: #e0f2fe; }
-    .music-time { font-size: 11px; color: #93c5fd; }
+    .music-title { font-size: 12.5px; font-weight: 600; color: #e0f2fe; }
     .music-btn {
       background: linear-gradient(180deg, #93c5fd 0%, #2563eb 56%, #bfdbfe 100%);
       color: #fff;
@@ -670,8 +669,7 @@
     <!-- SHARED MUSIC BAR -->
     <div class="music-bar" id="sharedMusicBar">
       <div class="music-info">
-        <div class="music-title" id="musicTitle">Year-End Reflection (10 Min)</div>
-        <div class="music-time" id="musicTime">00:00 / 10:00</div>
+        <div class="music-title" id="musicTitle">Year-End Reflection</div>
       </div>
       <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">
         <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -686,7 +684,7 @@
         Link-Based • Offline Ready
       </div>
       <h1>Digital Gift Studio</h1>
-      <p class="subtitle">Create an interactive greeting gift with 10-minute occasion music. All data stays inside the URL.</p>
+      <p class="subtitle">Create an interactive greeting gift with occasion music. All data stays inside the URL.</p>
 
       <div class="form-group">
         <label for="fromName">
@@ -728,29 +726,29 @@
           <button type="button" class="occasion-card active" data-occ="endyear" onclick="selectOccasionCard('endyear')">
             <svg class="sf-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span class="occasion-card-title" id="occTitleEndyear">Year End</span>
-            <span class="occasion-card-sub">10 Min</span>
+            <span class="occasion-card-sub">Theme</span>
           </button>
           <button type="button" class="occasion-card" data-occ="newyear" onclick="selectOccasionCard('newyear')">
             <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
             <span class="occasion-card-title" id="occTitleNewyear">New Year</span>
-            <span class="occasion-card-sub">10 Min</span>
+            <span class="occasion-card-sub">Theme</span>
           </button>
           <button type="button" class="occasion-card" data-occ="christmas" onclick="selectOccasionCard('christmas')">
             <svg class="sf-icon" viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7l5-7z"/><path d="M12 20v2"/></svg>
             <span class="occasion-card-title" id="occTitleChristmas">Christmas</span>
-            <span class="occasion-card-sub">10 Min</span>
+            <span class="occasion-card-sub">Theme</span>
           </button>
           <button type="button" class="occasion-card" data-occ="other" onclick="selectOccasionCard('other')">
             <svg class="sf-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span class="occasion-card-title" id="occTitleOther">Other</span>
-            <span class="occasion-card-sub">Classic • 10 Min</span>
+            <span class="occasion-card-sub">Classic</span>
           </button>
         </div>
         <select id="occasion" class="sr-select" onchange="onOccasionChange()">
-          <option value="endyear">Happy End of the Year (10 Min)</option>
-          <option value="newyear">Happy New Year (10 Min)</option>
-          <option value="christmas">Happy Christmas (10 Min)</option>
-          <option value="other">Other (Classic • 10 Min)</option>
+          <option value="endyear">Happy End of the Year</option>
+          <option value="newyear">Happy New Year</option>
+          <option value="christmas">Happy Christmas</option>
+          <option value="other">Other (Classic)</option>
         </select>
       </div>
 
@@ -1021,9 +1019,9 @@
       return {
         endyear: {
           label: `वर्ष ${currentYear} की सुखद विदाई`,
-          optionText: `Happy End of the Year ${currentYear} (10 Min)`,
+          optionText: `Happy End of the Year ${currentYear}`,
           shortTitle: `Year End ${currentYear}`,
-          songName: `Year-End ${currentYear} Reflection (10 Min)`,
+          songName: `Year-End ${currentYear} Reflection`,
           defaultWish: `बीते वर्ष ${currentYear} की सभी खूबसूरत यादों को सहेजते हुए, आइए मुस्कुराहट के साथ आने वाले कल का स्वागत करें। शुभ वर्ष समापन!`,
           tempoMs: 650,
           scale: [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33],
@@ -1032,9 +1030,9 @@
         },
         newyear: {
           label: `नव वर्ष ${newYear} की हार्दिक शुभकामनाएँ`,
-          optionText: `Happy New Year ${newYear} (10 Min)`,
+          optionText: `Happy New Year ${newYear}`,
           shortTitle: `New Year ${newYear}`,
-          songName: `New Year ${newYear} Theme (10 Min)`,
+          songName: `New Year ${newYear} Theme`,
           defaultWish: `नया साल ${newYear} आपके और आपके परिवार के जीवन में सुख, शांति, उत्तम स्वास्थ्य और अपार सफलता लेकर आए। आपको नव वर्ष की हार्दिक शुभकामनाएँ!`,
           tempoMs: 420,
           scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99],
@@ -1043,9 +1041,9 @@
         },
         christmas: {
           label: `क्रिसमस ${currentYear} की हार्दिक शुभकामनाएँ`,
-          optionText: `Happy Christmas ${currentYear} (10 Min)`,
+          optionText: `Happy Christmas ${currentYear}`,
           shortTitle: `Christmas ${currentYear}`,
-          songName: `Christmas ${currentYear} Bells (10 Min)`,
+          songName: `Christmas ${currentYear} Bells`,
           defaultWish: `क्रिसमस ${currentYear} का यह पावन अवसर आपके जीवन में ढेर सारी खुशियाँ, प्रेम और नई उम्मीदें लेकर आए। आपको और आपके परिवार को मैरी क्रिसमस!`,
           tempoMs: 520,
           scale: [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880.00],
@@ -1054,9 +1052,9 @@
         },
         other: {
           label: "विशेष शुभकामनाएँ",
-          optionText: "Other (Classic • 10 Min)",
+          optionText: "Other (Classic)",
           shortTitle: "Other",
-          songName: "Classic Melody (10 Min)",
+          songName: "Classic Melody",
           defaultWish: "",
           tempoMs: 560,
           scale: [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33],
@@ -1176,15 +1174,18 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    const TOTAL_SECONDS = 600;
+    // Seamless internal 600-second loop cycle (no visible timer, no stop/gap)
+    const LOOP_CYCLE_SECONDS = 600;
     let audioCtx = null;
     let isPlaying = false;
     let userPausedMusic = false;
     let firstTapStarted = false;
-    let elapsedSec = 0;
     let noteTimer = null;
-    let clockTimer = null;
     let stepIndex = 0;
+
+    function getCycleSteps(tempoMs) {
+      return Math.max(1, Math.round((LOOP_CYCLE_SECONDS * 1000) / tempoMs));
+    }
 
     function evolveFreq(scale, step, modeKey) {
       const seed = (step * 73 + Math.floor(step / 16) * 19 + modeKey.length * 31) % 1000;
@@ -1215,18 +1216,11 @@
         : `<svg class="sf-icon" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>Play`;
     }
 
-    function formatClock(sec) {
-      const mins = String(Math.floor(sec / 60)).padStart(2, "0");
-      const secs = String(sec % 60).padStart(2, "0");
-      return `${mins}:${secs} / 10:00`;
-    }
-
     function syncMusicTrack(key, restartIfPlaying = false) {
       const safeKey = OCCASIONS[key] ? key : "endyear";
       const wasPlaying = isPlaying;
       activeMusicKey = safeKey;
       document.getElementById("musicTitle").textContent = OCCASIONS[safeKey].songName;
-      document.getElementById("musicTime").textContent = formatClock(elapsedSec);
       if (wasPlaying && restartIfPlaying && !userPausedMusic) {
         stopMusic(true);
         startOccasionMusic(safeKey, true);
@@ -1256,34 +1250,26 @@
       setMusicButtonUI(true);
       document.getElementById("musicTitle").textContent = cfg.songName;
 
+      const cycleSteps = getCycleSteps(cfg.tempoMs);
+
       noteTimer = setInterval(() => {
-        if (!isPlaying || elapsedSec >= TOTAL_SECONDS) {
-          stopMusic(true);
-          return;
-        }
+        if (!isPlaying) return;
         const activeCfg = OCCASIONS[activeMusicKey] || cfg;
-        const melodyFreq = evolveFreq(activeCfg.scale, stepIndex, activeMusicKey);
+        const loopStep = stepIndex % cycleSteps;
+        const melodyFreq = evolveFreq(activeCfg.scale, loopStep, activeMusicKey);
         playNote(melodyFreq, activeCfg.tempoMs / 1000 * 1.4, activeMusicKey === "christmas" ? 0.14 : 0.11, activeCfg.wave);
-        if (stepIndex % 3 === 0) playNote(evolveFreq(activeCfg.scale, stepIndex + 5, activeMusicKey) * 1.5, 0.9, 0.05, "sine");
-        if (stepIndex % 8 === 0) {
-          const chordIdx = (Math.floor(stepIndex / 8) + Math.floor(stepIndex / 64)) % activeCfg.chords.length;
+        if (loopStep % 3 === 0) playNote(evolveFreq(activeCfg.scale, loopStep + 5, activeMusicKey) * 1.5, 0.9, 0.05, "sine");
+        if (loopStep % 8 === 0) {
+          const chordIdx = (Math.floor(loopStep / 8) + Math.floor(loopStep / 64)) % activeCfg.chords.length;
           activeCfg.chords[chordIdx].forEach(cFreq => playNote(cFreq, 3.2, 0.045, "sine"));
         }
-        stepIndex++;
+        stepIndex = (loopStep + 1) % cycleSteps;
       }, cfg.tempoMs);
-
-      clockTimer = setInterval(() => {
-        if (!isPlaying) return;
-        elapsedSec++;
-        document.getElementById("musicTime").textContent = formatClock(elapsedSec);
-        if (elapsedSec >= TOTAL_SECONDS) stopMusic(true);
-      }, 1000);
     }
 
     function stopMusic(keepPauseFlag = false) {
       isPlaying = false;
       clearInterval(noteTimer);
-      clearInterval(clockTimer);
       setMusicButtonUI(false);
       if (!keepPauseFlag) userPausedMusic = true;
     }
